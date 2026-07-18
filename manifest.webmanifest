@@ -1,0 +1,13 @@
+{
+  "name": "Pokédex Marina de Lanzarote",
+  "short_name": "Lanzarote Mar",
+  "description": "Checklist visual de peces y vida marina de Lanzarote",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#052d3a",
+  "theme_color": "#052d3a",
+  "icons": [
+    {"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}

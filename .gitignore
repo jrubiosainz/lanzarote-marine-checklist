@@ -1,0 +1,4 @@
+.DS_Store
+fetch-assets.mjs
+fetch-inat-assets.mjs
+species.seed.json

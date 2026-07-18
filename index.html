@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#062f3d" />
+  <meta name="description" content="Tu checklist visual de peces y vida marina de Lanzarote." />
+  <title>Vida Marina · Lanzarote</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="hero__glow"></div>
+    <nav class="topbar">
+      <div class="brand"><span class="brand__mark">◉</span><span>Lanzarote</span></div>
+      <button id="resetButton" class="ghost-button" type="button" aria-label="Borrar avistamientos">Reiniciar</button>
+    </nav>
+    <div class="hero__content">
+      <p class="eyebrow">CUADERNO DE INMERSIONES</p>
+      <h1>Vida marina<br><em>que has encontrado</em></h1>
+      <p class="intro">Toca cada especie que veas haciendo snorkel o buceo. Tus marcas se guardan automáticamente en este navegador.</p>
+    </div>
+    <div class="progress-card" aria-live="polite">
+      <div class="progress-card__numbers"><strong id="seenCount">0</strong><span>de <b id="totalCount">0</b> especies vistas</span><span id="percentage">0%</span></div>
+      <div class="progress"><span id="progressBar"></span></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="controls" aria-label="Filtros">
+      <label class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.35-4.35m2.35-5.65a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z"/></svg>
+        <input id="searchInput" type="search" placeholder="Buscar especie…" autocomplete="off" />
+      </label>
+      <div id="filters" class="filters" role="group" aria-label="Categorías"></div>
+    </section>
+
+    <section class="catalog-heading">
+      <div><p class="eyebrow dark">CATÁLOGO VISUAL</p><h2 id="catalogTitle">Todas las especies</h2></div>
+      <span id="resultCount" class="result-count"></span>
+    </section>
+    <section id="speciesGrid" class="species-grid" aria-label="Catálogo de especies"></section>
+    <div id="emptyState" class="empty" hidden><span>🐚</span><h3>No encontramos esa especie</h3><p>Prueba con otro nombre o categoría.</p></div>
+  </main>
+
+  <footer>
+    <p>Guía orientativa de especies observables en aguas de Lanzarote y Canarias.</p>
+    <p>Fotografías enlazadas a su ficha de Wikipedia/Wikimedia para consultar atribución y licencia.</p>
+  </footer>
+
+  <dialog id="resetDialog">
+    <form method="dialog">
+      <span class="dialog-icon">↺</span>
+      <h3>¿Borrar tus avistamientos?</h3>
+      <p>Se quitarán todos los checks guardados en este navegador.</p>
+      <div class="dialog-actions"><button value="cancel" class="cancel">Cancelar</button><button id="confirmReset" value="confirm" class="danger">Sí, reiniciar</button></div>
+    </form>
+  </dialog>
+
+  <template id="cardTemplate">
+    <article class="species-card">
+      <button class="species-card__toggle" type="button">
+        <div class="photo-wrap"><img class="species-card__image" loading="lazy" decoding="async" alt="" /><span class="seen-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span><span class="category-badge"></span></div>
+        <div class="species-card__body"><h3></h3><p class="latin"></p><p class="habitat"></p><span class="mark-label"><i></i><b>Marcar como vista</b></span></div>
+      </button>
+      <a class="species-card__info" target="_blank" rel="noopener noreferrer" aria-label="Ver ficha y fuente de la imagen">i</a>
+    </article>
+  </template>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
