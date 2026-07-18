@@ -1,0 +1,24 @@
+[
+  {
+    "id": "lanzarote",
+    "name": "Lanzarote",
+    "region": "Islas Canarias",
+    "eyebrow": "AGUAS VOLCÁNICAS · ATLÁNTICO",
+    "description": "Arrecifes volcánicos, sebadales y aguas cálidas con fauna macaronésica.",
+    "catalog": "data/lanzarote.json",
+    "speciesCount": 54,
+    "emoji": "🌋",
+    "accent": "#67e2bd"
+  },
+  {
+    "id": "castro-urdiales",
+    "name": "Castro Urdiales",
+    "region": "Cantabria",
+    "eyebrow": "COSTA CANTÁBRICA · ATLÁNTICO",
+    "description": "Roquedos, bosques de algas y pozas intermareales del mar Cantábrico.",
+    "catalog": "data/castro-urdiales.json",
+    "speciesCount": 60,
+    "emoji": "🌊",
+    "accent": "#78d9ff"
+  }
+]

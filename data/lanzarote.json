@@ -5,7 +5,7 @@
     "scientificName": "Sparisoma cretense",
     "category": "Peces",
     "habitat": "Fondos rocosos y praderas",
-    "image": "images/vieja.jpg",
+    "image": "images/lanzarote/vieja.jpg",
     "imageUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/82455367/medium.jpeg",
     "attribution": "(c) Nicolas Lagière, some rights reserved (CC BY-NC), uploaded by Nicolas Lagière",
     "sourceUrl": "https://www.inaturalist.org/taxa/112860"
@@ -16,7 +16,7 @@
     "scientificName": "Thalassoma pavo",
     "category": "Peces",
     "habitat": "Roquedos someros",
-    "image": "images/pejeverde.jpg",
+    "image": "images/lanzarote/pejeverde.jpg",
     "imageUrl": "https://static.inaturalist.org/photos/27540579/medium.jpg",
     "attribution": "(c) Tim Cameron, all rights reserved",
     "sourceUrl": "https://www.inaturalist.org/taxa/50972"
@@ -27,7 +27,7 @@
     "scientificName": "Abudefduf luridus",
     "category": "Peces",
     "habitat": "Arrecifes y rocas",
-    "image": "images/fula-negra.jpg",
+    "image": "images/lanzarote/fula-negra.jpg",
     "imageUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/313776938/medium.jpeg",
     "attribution": "(c) Dennis Rabeling, some rights reserved (CC BY-NC-ND), uploaded by Dennis Rabeling",
     "sourceUrl": "https://www.inaturalist.org/taxa/1256672"
@@ -38,7 +38,7 @@
     "scientificName": "Chromis limbata",
     "category": "Peces",
     "habitat": "Cardúmenes sobre roca",
-    "image": "images/fula-blanca.jpg",
+    "image": "images/lanzarote/fula-blanca.jpg",
     "imageUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/109129197/medium.jpg",
     "attribution": "(c) Francois Libert, some rights reserved (CC BY-NC-SA)",
     "sourceUrl": "https://www.inaturalist.org/taxa/342041"
@@ -49,7 +49,7 @@
     "scientificName": "Diplodus sargus",
     "category": "Peces",
     "habitat": "Roca, arena y sebadal",
-    "image": "images/sargo.jpg",
+    "image": "images/lanzarote/sargo.jpg",
     "imageUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/156153979/medium.jpg",
     "attribution": "(c) Antoni López-Arenas i Cama, some rights reserved (CC BY-NC), uploaded by Antoni López-Arenas i Cama",
     "sourceUrl": "https://www.inaturalist.org/taxa/118669"
@@ -60,7 +60,7 @@
     "scientificName": "Diplodus vulgaris",
     "category": "Peces",
     "habitat": "Fondos mixtos",
-    "image": "images/mojarra.jpg",
+    "image": "images/lanzarote/mojarra.jpg",
     "imageUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/429699/medium.jpg",
     "attribution": "(c) Philippe Guillaume, some rights reserved (CC BY)",
     "sourceUrl": "https://www.inaturalist.org/taxa/118667"
@@ -71,7 +71,7 @@
     "scientificName": "Diplodus cervinus",
     "category": "Peces",
     "habitat": "Paredes y roquedos",
-    "image": "images/seifia.jpg",
+    "image": "images/lanzarote/seifia.jpg",
     "imageUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/388323160/medium.jpeg",
     "attribution": "(c) tim h, some rights reserved (CC BY-NC), uploaded by tim h",
     "sourceUrl": "https://www.inaturalist.org/taxa/49984"
@@ -82,7 +82,7 @@
     "scientificName": "Sarpa salpa",
     "category": "Peces",
     "habitat": "Praderas y roca",
-    "image": "images/salema.jpg",
+    "image": "images/lanzarote/salema.jpg",
     "imageUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/424954652/medium.jpg",
     "attribution": "(c) Guido and Carrara family, some rights reserved (CC BY)",
     "sourceUrl": "https://www.inaturalist.org/taxa/118663"
@@ -93,7 +93,7 @@
     "scientificName": "Boops boops",
     "category": "Peces",
     "habitat": "Cardúmenes en aguas abiertas",
-    "image": "images/boga.jpg",
+    "image": "images/lanzarote/boga.jpg",
     "imageUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/84254934/medium.jpg",
     "attribution": "(c) josepvilanova, some rights reserved (CC BY-NC), uploaded by josepvilanova",
     "sourceUrl": "https://www.inaturalist.org/taxa/118664"
@@ -104,7 +104,7 @@
     "scientificName": "Serranus atricauda",
     "category": "Peces",
     "habitat": "Fondos rocosos",
-    "image": "images/cabrilla.jpg",
+    "image": "images/lanzarote/cabrilla.jpg",
     "imageUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/277149403/medium.jpeg",
     "attribution": "(c) Dennis Rabeling, some rights reserved (CC BY-NC-ND), uploaded by Dennis Rabeling",
     "sourceUrl": "https://www.inaturalist.org/taxa/112497"
@@ -115,7 +115,7 @@
     "scientificName": "Mycteroperca fusca",
     "category": "Peces",
     "habitat": "Cuevas y arrecifes",
-    "image": "images/abade.jpg",
+    "image": "images/lanzarote/abade.jpg",
     "imageUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/437356711/medium.jpeg",
     "attribution": "(c) Michael Bommerer, some rights reserved (CC BY), uploaded by Michael Bommerer",
     "sourceUrl": "https://www.inaturalist.org/taxa/106306"
@@ -126,7 +126,7 @@
     "scientificName": "Epinephelus marginatus",
     "category": "Peces",
     "habitat": "Cuevas y grandes rocas",
-    "image": "images/mero.jpg",
+    "image": "images/lanzarote/mero.jpg",
     "imageUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/576952820/medium.jpg",
     "attribution": "(c) Billy Bensted-Smith, some rights reserved (CC BY-NC), uploaded by Billy Bensted-Smith",
     "sourceUrl": "https://www.inaturalist.org/taxa/100119"
@@ -137,7 +137,7 @@
     "scientificName": "Bodianus scrofa",
     "category": "Peces",
     "habitat": "Arrecifes rocosos",
-    "image": "images/gallito.jpg",
+    "image": "images/lanzarote/gallito.jpg",
     "imageUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/266258109/medium.jpeg",
     "attribution": "(c) Dennis Rabeling, some rights reserved (CC BY-NC-ND), uploaded by Dennis Rabeling",
     "sourceUrl": "https://www.inaturalist.org/taxa/50971"
@@ -148,7 +148,7 @@
     "scientificName": "Canthigaster capistrata",
     "category": "Peces",
     "habitat": "Roca y algas",
-    "image": "images/gallinita.jpg",
+    "image": "images/lanzarote/gallinita.jpg",
     "imageUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/292408461/medium.jpeg",
     "attribution": "(c) Dennis Rabeling, some rights reserved (CC BY-NC-ND), uploaded by Dennis Rabeling",
     "sourceUrl": "https://www.inaturalist.org/taxa/128858"
@@ -159,7 +159,7 @@
     "scientificName": "Stephanolepis hispidus",
     "category": "Peces",
     "habitat": "Fondos mixtos",
-    "image": "images/gallo.jpg",
+    "image": "images/lanzarote/gallo.jpg",
     "imageUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/403168785/medium.jpg",
     "attribution": "(c) Michael Bommerer, some rights reserved (CC BY), uploaded by Michael Bommerer",
     "sourceUrl": "https://www.inaturalist.org/taxa/132526"
@@ -170,7 +170,7 @@
     "scientificName": "Chilomycterus reticulatus",
     "category": "Peces",
     "habitat": "Roca y arena",
-    "image": "images/tamboril-espinoso.jpg",
+    "image": "images/lanzarote/tamboril-espinoso.jpg",
     "imageUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/319081317/medium.jpg",
     "attribution": "(c) Luis P. B., some rights reserved (CC BY-NC), uploaded by Luis P. B.",
     "sourceUrl": "https://www.inaturalist.org/taxa/49927"
@@ -181,7 +181,7 @@
     "scientificName": "Mullus surmuletus",
     "category": "Peces",
     "habitat": "Arena junto a rocas",
-    "image": "images/salmonete.jpg",
+    "image": "images/lanzarote/salmonete.jpg",
     "imageUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/2665698/medium.jpg",
     "attribution": "(c) whodden, some rights reserved (CC BY-NC), uploaded by whodden",
     "sourceUrl": "https://www.inaturalist.org/taxa/118619"
@@ -192,7 +192,7 @@
     "scientificName": "Bothus podas",
     "category": "Peces",
     "habitat": "Fondos arenosos",
-    "image": "images/tapaculo.jpg",
+    "image": "images/lanzarote/tapaculo.jpg",
     "imageUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/371142123/medium.jpeg",
     "attribution": "(c) Frédéric ANDRE, some rights reserved (CC BY-NC), uploaded by Frédéric ANDRE",
     "sourceUrl": "https://www.inaturalist.org/taxa/118640"
@@ -203,7 +203,7 @@
     "scientificName": "Synodus saurus",
     "category": "Peces",
     "habitat": "Arena y cascajo",
-    "image": "images/lagarto.jpg",
+    "image": "images/lanzarote/lagarto.jpg",
     "imageUrl": "https://static.inaturalist.org/photos/55708341/medium.jpeg",
     "attribution": "(c) josepvilanova, all rights reserved, uploaded by josepvilanova",
     "sourceUrl": "https://www.inaturalist.org/taxa/113701"
@@ -214,7 +214,7 @@
     "scientificName": "Seriola rivoliana",
     "category": "Peces",
     "habitat": "Aguas abiertas y veriles",
-    "image": "images/medregal.jpg",
+    "image": "images/lanzarote/medregal.jpg",
     "imageUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/130330796/medium.jpeg",
     "attribution": "(c) Dennis Rabeling, some rights reserved (CC BY-NC-ND), uploaded by Dennis Rabeling",
     "sourceUrl": "https://www.inaturalist.org/taxa/51553"
@@ -225,7 +225,7 @@
     "scientificName": "Sphyraena viridensis",
     "category": "Peces",
     "habitat": "Cardúmenes y aguas abiertas",
-    "image": "images/barracuda.jpg",
+    "image": "images/lanzarote/barracuda.jpg",
     "imageUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/450173365/medium.jpg",
     "attribution": "(c) rovil, some rights reserved (CC BY-NC)",
     "sourceUrl": "https://www.inaturalist.org/taxa/47260"
@@ -236,7 +236,7 @@
     "scientificName": "Muraena augusti",
     "category": "Peces",
     "habitat": "Grietas y cuevas",
-    "image": "images/morena-negra.jpg",
+    "image": "images/lanzarote/morena-negra.jpg",
     "imageUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/131786555/medium.jpeg",
     "attribution": "(c) Dennis Rabeling, some rights reserved (CC BY-NC-ND), uploaded by Dennis Rabeling",
     "sourceUrl": "https://www.inaturalist.org/taxa/342089"
@@ -247,7 +247,7 @@
     "scientificName": "Enchelycore anatina",
     "category": "Peces",
     "habitat": "Grietas rocosas",
-    "image": "images/morena-picopato.jpg",
+    "image": "images/lanzarote/morena-picopato.jpg",
     "imageUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/131960662/medium.jpeg",
     "attribution": "(c) Dennis Rabeling, some rights reserved (CC BY-NC-ND), uploaded by Dennis Rabeling",
     "sourceUrl": "https://www.inaturalist.org/taxa/243643"
@@ -258,7 +258,7 @@
     "scientificName": "Conger conger",
     "category": "Peces",
     "habitat": "Cuevas y grietas",
-    "image": "images/congrio.jpg",
+    "image": "images/lanzarote/congrio.jpg",
     "imageUrl": "https://static.inaturalist.org/photos/63263473/medium.jpg",
     "attribution": "(c) peterraskmoller, all rights reserved",
     "sourceUrl": "https://www.inaturalist.org/taxa/118589"
@@ -269,7 +269,7 @@
     "scientificName": "Hippocampus hippocampus",
     "category": "Peces",
     "habitat": "Sebadales y zonas protegidas",
-    "image": "images/caballito.jpg",
+    "image": "images/lanzarote/caballito.jpg",
     "imageUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/535242/medium.jpg",
     "attribution": "(c) bathyporeia, some rights reserved (CC BY-NC-SA)",
     "sourceUrl": "https://www.inaturalist.org/taxa/84969"
@@ -280,7 +280,7 @@
     "scientificName": "Aulostomus strigosus",
     "category": "Peces",
     "habitat": "Arrecifes y paredes",
-    "image": "images/trompeta.jpg",
+    "image": "images/lanzarote/trompeta.jpg",
     "imageUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/451317238/medium.jpg",
     "attribution": "(c) Luis P. B., some rights reserved (CC BY-NC), uploaded by Luis P. B.",
     "sourceUrl": "https://www.inaturalist.org/taxa/47241"
@@ -291,7 +291,7 @@
     "scientificName": "Scorpaena maderensis",
     "category": "Peces",
     "habitat": "Camuflado sobre roca",
-    "image": "images/rascacio.jpg",
+    "image": "images/lanzarote/rascacio.jpg",
     "imageUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/14738527/medium.jpeg",
     "attribution": "(c) Stefan, some rights reserved (CC BY-NC), uploaded by Stefan",
     "sourceUrl": "https://www.inaturalist.org/taxa/342288"
@@ -302,7 +302,7 @@
     "scientificName": "Apogon imberbis",
     "category": "Peces",
     "habitat": "Cuevas y extraplomos",
-    "image": "images/alfonsito.jpg",
+    "image": "images/lanzarote/alfonsito.jpg",
     "imageUrl": "https://static.inaturalist.org/photos/38022309/medium.jpg",
     "attribution": "(c) Tim Cameron, all rights reserved, uploaded by Tim Cameron",
     "sourceUrl": "https://www.inaturalist.org/taxa/118514"
@@ -313,7 +313,7 @@
     "scientificName": "Coris julis",
     "category": "Peces",
     "habitat": "Roca y arena",
-    "image": "images/doncella.jpg",
+    "image": "images/lanzarote/doncella.jpg",
     "imageUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/244363348/medium.jpg",
     "attribution": "(c) Luis P. B., some rights reserved (CC BY-NC), uploaded by Luis P. B.",
     "sourceUrl": "https://www.inaturalist.org/taxa/50968"
@@ -324,7 +324,7 @@
     "scientificName": "Xyrichtys novacula",
     "category": "Peces",
     "habitat": "Fondos arenosos",
-    "image": "images/peine.jpg",
+    "image": "images/lanzarote/peine.jpg",
     "imageUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/160906095/medium.jpg",
     "attribution": "(c) Pauline Walsh Jacobson, some rights reserved (CC BY), uploaded by Pauline Walsh Jacobson",
     "sourceUrl": "https://www.inaturalist.org/taxa/115188"
@@ -335,7 +335,7 @@
     "scientificName": "Squatina squatina",
     "category": "Rayas y tiburones",
     "habitat": "Arena, especialmente en invierno",
-    "image": "images/angelote.jpg",
+    "image": "images/lanzarote/angelote.jpg",
     "imageUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/132705251/medium.jpeg",
     "attribution": "(c) Dennis Rabeling, some rights reserved (CC BY-NC-ND), uploaded by Dennis Rabeling",
     "sourceUrl": "https://www.inaturalist.org/taxa/113064"
@@ -346,7 +346,7 @@
     "scientificName": "Taeniurops grabatus",
     "category": "Rayas y tiburones",
     "habitat": "Arena, cuevas y roquedos",
-    "image": "images/chucho-negro.jpg",
+    "image": "images/lanzarote/chucho-negro.jpg",
     "imageUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/219634371/medium.jpg",
     "attribution": "(c) Luis P. B., some rights reserved (CC BY-NC), uploaded by Luis P. B.",
     "sourceUrl": "https://www.inaturalist.org/taxa/1303403"
@@ -357,7 +357,7 @@
     "scientificName": "Dasyatis pastinaca",
     "category": "Rayas y tiburones",
     "habitat": "Fondos arenosos",
-    "image": "images/chucho.jpg",
+    "image": "images/lanzarote/chucho.jpg",
     "imageUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/265483902/medium.jpg",
     "attribution": "(c) Luis P. B., some rights reserved (CC BY-NC), uploaded by Luis P. B.",
     "sourceUrl": "https://www.inaturalist.org/taxa/47276"
@@ -368,7 +368,7 @@
     "scientificName": "Mobula tarapacana",
     "category": "Rayas y tiburones",
     "habitat": "Aguas abiertas; estacional",
-    "image": "images/manta-diablo.jpg",
+    "image": "images/lanzarote/manta-diablo.jpg",
     "imageUrl": "https://static.inaturalist.org/photos/2824384/medium.JPG",
     "attribution": "(c) Alessandra Boccabianca, all rights reserved, uploaded by Alessandra Boccabianca",
     "sourceUrl": "https://www.inaturalist.org/taxa/105926"
@@ -379,7 +379,7 @@
     "scientificName": "Caretta caretta",
     "category": "Tortugas",
     "habitat": "Aguas costeras y abiertas",
-    "image": "images/tortuga-boba.jpg",
+    "image": "images/lanzarote/tortuga-boba.jpg",
     "imageUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/176772831/medium.jpeg",
     "attribution": "(c) Roberto Pillon, some rights reserved (CC BY-NC), uploaded by Roberto Pillon",
     "sourceUrl": "https://www.inaturalist.org/taxa/39665"
@@ -390,7 +390,7 @@
     "scientificName": "Chelonia mydas",
     "category": "Tortugas",
     "habitat": "Bahías y sebadales",
-    "image": "images/tortuga-verde.jpg",
+    "image": "images/lanzarote/tortuga-verde.jpg",
     "imageUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/197457958/medium.jpg",
     "attribution": "(c) MARC MARTIN SOLA, some rights reserved (CC BY-NC), uploaded by MARC MARTIN SOLA",
     "sourceUrl": "https://www.inaturalist.org/taxa/39659"
@@ -401,7 +401,7 @@
     "scientificName": "Octopus vulgaris",
     "category": "Moluscos",
     "habitat": "Cuevas, grietas y roca",
-    "image": "images/pulpo.jpg",
+    "image": "images/lanzarote/pulpo.jpg",
     "imageUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/166419253/medium.jpeg",
     "attribution": "(c) Susanne Spindler, some rights reserved (CC BY-NC-ND), uploaded by Susanne Spindler",
     "sourceUrl": "https://www.inaturalist.org/taxa/49315"
@@ -412,7 +412,7 @@
     "scientificName": "Sepia officinalis",
     "category": "Moluscos",
     "habitat": "Arena y sebadal",
-    "image": "images/sepia.jpg",
+    "image": "images/lanzarote/sepia.jpg",
     "imageUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/269553588/medium.jpeg",
     "attribution": "(c) Dennis Rabeling, some rights reserved (CC BY-NC-ND), uploaded by Dennis Rabeling",
     "sourceUrl": "https://www.inaturalist.org/taxa/151429"
@@ -423,7 +423,7 @@
     "scientificName": "Loligo vulgaris",
     "category": "Moluscos",
     "habitat": "Aguas abiertas, más visible de noche",
-    "image": "images/calamar.jpg",
+    "image": "images/lanzarote/calamar.jpg",
     "imageUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/102663129/medium.jpg",
     "attribution": "(c) josepvilanova, some rights reserved (CC BY-NC), uploaded by josepvilanova",
     "sourceUrl": "https://www.inaturalist.org/taxa/324558"
@@ -434,7 +434,7 @@
     "scientificName": "Aplysia dactylomela",
     "category": "Moluscos",
     "habitat": "Roca con algas",
-    "image": "images/liebre-mar.jpg",
+    "image": "images/lanzarote/liebre-mar.jpg",
     "imageUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/60594657/medium.jpg",
     "attribution": "(c) Craig Hoover, some rights reserved (CC BY-NC), uploaded by Craig Hoover",
     "sourceUrl": "https://www.inaturalist.org/taxa/50543"
@@ -445,7 +445,7 @@
     "scientificName": "Felimare picta",
     "category": "Moluscos",
     "habitat": "Paredes rocosas y esponjas",
-    "image": "images/nudibranquio.jpg",
+    "image": "images/lanzarote/nudibranquio.jpg",
     "imageUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/25759290/medium.jpg",
     "attribution": "(c) whodden, some rights reserved (CC BY-NC), uploaded by whodden",
     "sourceUrl": "https://www.inaturalist.org/taxa/469400"
@@ -456,7 +456,7 @@
     "scientificName": "Stenorhynchus lanceolatus",
     "category": "Crustáceos",
     "habitat": "Cuevas y fondos rocosos",
-    "image": "images/cangrejo-arana.jpg",
+    "image": "images/lanzarote/cangrejo-arana.jpg",
     "imageUrl": "https://static.inaturalist.org/photos/28259570/medium.jpg",
     "attribution": "(c) Tim Cameron, all rights reserved, uploaded by Tim Cameron",
     "sourceUrl": "https://www.inaturalist.org/taxa/363949"
@@ -467,7 +467,7 @@
     "scientificName": "Percnon gibbesi",
     "category": "Crustáceos",
     "habitat": "Rocas someras",
-    "image": "images/cangrejo-rojo.jpg",
+    "image": "images/lanzarote/cangrejo-rojo.jpg",
     "imageUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/153336976/medium.jpg",
     "attribution": "(c) Paolo Mazzei, some rights reserved (CC BY-NC), uploaded by Paolo Mazzei",
     "sourceUrl": "https://www.inaturalist.org/taxa/61372"
@@ -478,7 +478,7 @@
     "scientificName": "Panulirus echinatus",
     "category": "Crustáceos",
     "habitat": "Cuevas y grietas",
-    "image": "images/langosta-canaria.jpg",
+    "image": "images/lanzarote/langosta-canaria.jpg",
     "imageUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/164978222/medium.jpeg",
     "attribution": "(c) Sylvain Le Bris, some rights reserved (CC BY-NC), uploaded by Sylvain Le Bris",
     "sourceUrl": "https://www.inaturalist.org/taxa/108355"
@@ -489,7 +489,7 @@
     "scientificName": "Scyllarides latus",
     "category": "Crustáceos",
     "habitat": "Cuevas y roca",
-    "image": "images/cigarra.jpg",
+    "image": "images/lanzarote/cigarra.jpg",
     "imageUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/164764178/medium.jpeg",
     "attribution": "(c) Dennis Rabeling, some rights reserved (CC BY-NC-ND), uploaded by Dennis Rabeling",
     "sourceUrl": "https://www.inaturalist.org/taxa/112393"
@@ -500,7 +500,7 @@
     "scientificName": "Palaemon elegans",
     "category": "Crustáceos",
     "habitat": "Charcos y costa somera",
-    "image": "images/camaron.jpg",
+    "image": "images/lanzarote/camaron.jpg",
     "imageUrl": "https://static.inaturalist.org/photos/170857384/medium.jpeg",
     "attribution": "(c) Leonardo Merçon, all rights reserved, uploaded by Leonardo Merçon",
     "sourceUrl": "https://www.inaturalist.org/taxa/153169"
@@ -511,7 +511,7 @@
     "scientificName": "Diadema africanum",
     "category": "Equinodermos",
     "habitat": "Roquedos y blanquizales",
-    "image": "images/erizo-diadema.jpg",
+    "image": "images/lanzarote/erizo-diadema.jpg",
     "imageUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/146407813/medium.jpeg",
     "attribution": "(c) Dennis Rabeling, some rights reserved (CC BY-NC-ND), uploaded by Dennis Rabeling",
     "sourceUrl": "https://www.inaturalist.org/taxa/481956"
@@ -522,7 +522,7 @@
     "scientificName": "Marthasterias glacialis",
     "category": "Equinodermos",
     "habitat": "Roca y fondos mixtos",
-    "image": "images/estrella-espinosa.jpg",
+    "image": "images/lanzarote/estrella-espinosa.jpg",
     "imageUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/2587304/medium.jpg",
     "attribution": "(c) whodden, some rights reserved (CC BY-NC), uploaded by whodden",
     "sourceUrl": "https://www.inaturalist.org/taxa/1017167"
@@ -533,7 +533,7 @@
     "scientificName": "Coscinasterias tenuispina",
     "category": "Equinodermos",
     "habitat": "Roca somera",
-    "image": "images/estrella-brazos.jpg",
+    "image": "images/lanzarote/estrella-brazos.jpg",
     "imageUrl": "https://static.inaturalist.org/photos/93255342/medium.jpg",
     "attribution": "(c) Dagmar Bräuer, all rights reserved, uploaded by Dagmar Bräuer",
     "sourceUrl": "https://www.inaturalist.org/taxa/255717"
@@ -544,7 +544,7 @@
     "scientificName": "Holothuria sanctori",
     "category": "Equinodermos",
     "habitat": "Roca, arena y cuevas",
-    "image": "images/pepino.jpg",
+    "image": "images/lanzarote/pepino.jpg",
     "imageUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/248012033/medium.jpeg",
     "attribution": "(c) Sylvain Le Bris, some rights reserved (CC BY-NC), uploaded by Sylvain Le Bris",
     "sourceUrl": "https://www.inaturalist.org/taxa/432925"
@@ -555,7 +555,7 @@
     "scientificName": "Anemonia viridis",
     "category": "Cnidarios y otros",
     "habitat": "Rocas iluminadas",
-    "image": "images/anemona.jpg",
+    "image": "images/lanzarote/anemona.jpg",
     "imageUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/21918473/medium.jpeg",
     "attribution": "(c) Gonzalo Mucientes Sandoval, some rights reserved (CC BY-NC), uploaded by Gonzalo Mucientes Sandoval",
     "sourceUrl": "https://www.inaturalist.org/taxa/118895"
@@ -566,7 +566,7 @@
     "scientificName": "Telmatactis cricoides",
     "category": "Cnidarios y otros",
     "habitat": "Grietas y paredes",
-    "image": "images/anemona-club.jpg",
+    "image": "images/lanzarote/anemona-club.jpg",
     "imageUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/295398079/medium.jpeg",
     "attribution": "(c) Dennis Rabeling, some rights reserved (CC BY-NC-ND), uploaded by Dennis Rabeling",
     "sourceUrl": "https://www.inaturalist.org/taxa/357417"
@@ -577,7 +577,7 @@
     "scientificName": "Hermodice carunculata",
     "category": "Cnidarios y otros",
     "habitat": "Roca y fondos mixtos",
-    "image": "images/fuego.jpg",
+    "image": "images/lanzarote/fuego.jpg",
     "imageUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/160347843/medium.jpeg",
     "attribution": "(c) Dennis Rabeling, some rights reserved (CC BY-NC-ND), uploaded by Dennis Rabeling",
     "sourceUrl": "https://www.inaturalist.org/taxa/49520"
@@ -588,7 +588,7 @@
     "scientificName": "Sabella spallanzanii",
     "category": "Cnidarios y otros",
     "habitat": "Fondos rocosos y puertos",
-    "image": "images/espirogrado.jpg",
+    "image": "images/lanzarote/espirogrado.jpg",
     "imageUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/197511591/medium.jpg",
     "attribution": "(c) Bernat Espigulé, some rights reserved (CC BY-NC), uploaded by Bernat Espigulé",
     "sourceUrl": "https://www.inaturalist.org/taxa/338012"
