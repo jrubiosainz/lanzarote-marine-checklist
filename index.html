@@ -55,6 +55,25 @@
     <p>Fotografías enlazadas a su ficha de Wikipedia/Wikimedia para consultar atribución y licencia.</p>
   </footer>
 
+  <aside id="oceanCompanion" class="ocean-companion" aria-live="polite">
+    <div id="companionCard" class="companion-card" hidden>
+      <button id="closeCompanion" class="companion-card__close" type="button" aria-label="Cerrar">×</button>
+      <p class="eyebrow dark">TU COMPAÑERO MARINO</p>
+      <h2 id="companionName">Erizo curioso</h2>
+      <p id="companionMessage">Cada avistamiento le ayuda a evolucionar.</p>
+      <div class="companion-card__progress"><span id="companionProgress"></span></div>
+      <small id="companionNext">Avista 1 especie para descubrir su próxima forma</small>
+      <div id="companionJourney" class="companion-journey" aria-label="Evoluciones marinas"></div>
+    </div>
+    <button id="companionBubble" class="companion-bubble" type="button" aria-expanded="false" aria-controls="companionCard">
+      <span class="companion-bubble__shine"></span>
+      <span id="companionAnimal" class="companion-animal" aria-hidden="true"></span>
+      <span id="companionLevel" class="companion-level">0</span>
+      <span class="companion-mini-bubble bubble-one"></span>
+      <span class="companion-mini-bubble bubble-two"></span>
+    </button>
+  </aside>
+
   <dialog id="resetDialog">
     <form method="dialog">
       <span class="dialog-icon">↺</span>

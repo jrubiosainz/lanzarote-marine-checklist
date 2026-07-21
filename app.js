@@ -6,6 +6,20 @@ const CATEGORY_ICONS = {
   'Crustáceos': '🦀', 'Equinodermos': '⭐', 'Cnidarios y otros': '🪸'
 };
 
+const COMPANION_STAGES = [
+  { count: 0, name: 'Erizo curioso', icon: '✺', color: '#9b6ec7', message: 'Pequeñito, paciente y listo para empezar su aventura.' },
+  { count: 1, name: 'Estrella exploradora', icon: '★', color: '#f2a45f', message: '¡Tu primer avistamiento le ha dado una forma nueva!' },
+  { count: 3, name: 'Alevín valiente', icon: '◖', color: '#62c8d6', message: 'Ya nada entre las rocas buscando nuevos amigos.' },
+  { count: 5, name: 'Pez tropical', icon: '🐠', color: '#f2a44f', message: 'Sus colores aparecen mientras crece tu colección.' },
+  { count: 8, name: 'Caballito de mar', icon: '♞', color: '#e6a55d', message: 'Se agarra a las algas y vigila cada rincón.' },
+  { count: 12, name: 'Pulpo ingenioso', icon: '🐙', color: '#b883ce', message: 'Curioso, flexible y cada vez más experto.' },
+  { count: 18, name: 'Tortuga viajera', icon: '🐢', color: '#58b98e', message: 'Tu pequeña colección ya recorre grandes distancias.' },
+  { count: 26, name: 'Manta elegante', icon: '◆', color: '#628da9', message: 'Planea silenciosa sobre el fondo del océano.' },
+  { count: 36, name: 'Delfín juguetón', icon: '🐬', color: '#4f9fc2', message: 'Tu experiencia marina ya se nota desde lejos.' },
+  { count: 45, name: 'Tiburón guardián', icon: '🦈', color: '#577c93', message: 'Casi has dominado este spot. Solo queda el gigante.' },
+  { count: Infinity, name: 'Ballena legendaria', icon: '🐋', color: '#3d7ca5', message: '¡Has visto todo el catálogo de este spot!' }
+];
+
 function readSeen() {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
@@ -36,8 +50,16 @@ const els = {
   template: document.querySelector('#cardTemplate'), reset: document.querySelector('#resetButton'),
   resetDialog: document.querySelector('#resetDialog'), confirmReset: document.querySelector('#confirmReset'),
   spotSelector: document.querySelector('#spotSelector'), spotName: document.querySelector('#spotName'),
-  spotEyebrow: document.querySelector('#spotEyebrow'), spotDescription: document.querySelector('#spotDescription')
+  spotEyebrow: document.querySelector('#spotEyebrow'), spotDescription: document.querySelector('#spotDescription'),
+  companion: document.querySelector('#oceanCompanion'), companionBubble: document.querySelector('#companionBubble'),
+  companionCard: document.querySelector('#companionCard'), companionAnimal: document.querySelector('#companionAnimal'),
+  companionLevel: document.querySelector('#companionLevel'), companionName: document.querySelector('#companionName'),
+  companionMessage: document.querySelector('#companionMessage'), companionNext: document.querySelector('#companionNext'),
+  companionProgress: document.querySelector('#companionProgress'), companionJourney: document.querySelector('#companionJourney'),
+  closeCompanion: document.querySelector('#closeCompanion')
 };
+
+let renderedCompanionStage = null;
 
 function seenSet() {
   return new Set(state.seenBySpot[state.activeSpot?.id] || []);
@@ -57,6 +79,50 @@ function updateProgress() {
   els.total.textContent = state.species.length;
   els.percentage.textContent = `${pct}%`;
   els.bar.style.width = `${pct}%`;
+  updateCompanion(count);
+}
+
+function companionStageFor(count) {
+  if (state.species.length && count >= state.species.length) return COMPANION_STAGES.at(-1);
+  return [...COMPANION_STAGES].reverse().find(stage => Number.isFinite(stage.count) && count >= stage.count) || COMPANION_STAGES[0];
+}
+
+function updateCompanion(count) {
+  const stage = companionStageFor(count);
+  const stageIndex = COMPANION_STAGES.indexOf(stage);
+  const next = COMPANION_STAGES[stageIndex + 1];
+  const nextCount = next?.count === Infinity ? state.species.length : next?.count;
+  const denominator = nextCount || state.species.length || 1;
+  const progress = stage === COMPANION_STAGES.at(-1) ? 100 : Math.min(100, count / denominator * 100);
+  const changed = renderedCompanionStage && renderedCompanionStage !== stage.name;
+
+  els.companion.style.setProperty('--companion-color', stage.color);
+  els.companionAnimal.textContent = stage.icon;
+  els.companionAnimal.dataset.stage = String(stageIndex);
+  els.companionLevel.textContent = String(count);
+  els.companionName.textContent = stage.name;
+  els.companionMessage.textContent = stage.message;
+  els.companionProgress.style.width = `${progress}%`;
+  els.companionNext.textContent = next
+    ? `Te faltan ${Math.max(0, nextCount - count)} para evolucionar a ${next.name}`
+    : `Ballena conseguida en ${state.activeSpot?.name || 'este spot'} · ${count}/${state.species.length}`;
+  els.companionBubble.setAttribute('aria-label', `${stage.name}: ${count} especies vistas. Abrir evolución.`);
+  els.companionJourney.replaceChildren(...COMPANION_STAGES.map((item, index) => {
+    const dot = document.createElement('span');
+    dot.textContent = item.icon;
+    dot.title = item.name;
+    dot.className = index <= stageIndex ? 'unlocked' : '';
+    if (index === stageIndex) dot.classList.add('current');
+    return dot;
+  }));
+
+  if (changed) {
+    els.companionBubble.classList.remove('evolve');
+    void els.companionBubble.offsetWidth;
+    els.companionBubble.classList.add('evolve');
+    setTimeout(() => els.companionBubble.classList.remove('evolve'), 1000);
+  }
+  renderedCompanionStage = stage.name;
 }
 function filteredSpecies() {
   const query = normalized(state.query.trim());
@@ -191,6 +257,15 @@ els.confirmReset.addEventListener('click', () => {
   saveSeen(new Set());
   updateProgress();
   render();
+});
+els.companionBubble.addEventListener('click', () => {
+  const willOpen = els.companionCard.hidden;
+  els.companionCard.hidden = !willOpen;
+  els.companionBubble.setAttribute('aria-expanded', String(willOpen));
+});
+els.closeCompanion.addEventListener('click', () => {
+  els.companionCard.hidden = true;
+  els.companionBubble.setAttribute('aria-expanded', 'false');
 });
 
 try {
