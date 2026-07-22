@@ -210,14 +210,31 @@ function renderFilters() {
   }));
 }
 function renderSpots() {
-  els.spotSelector.replaceChildren(...state.spots.map(spot => {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = `spot-card${spot.id === state.activeSpot?.id ? ' active' : ''}`;
-    button.setAttribute('aria-pressed', String(spot.id === state.activeSpot?.id));
-    button.innerHTML = `<span class="spot-card__icon">${spot.emoji}</span><span><b>${spot.name}</b><small>${spot.region} · ${spot.speciesCount} especies</small></span><i>✓</i>`;
-    button.addEventListener('click', () => loadSpot(spot.id));
-    return button;
+  const countries = new Map();
+  state.spots.forEach(spot => {
+    const key = spot.countryCode || spot.country || 'other';
+    if (!countries.has(key)) countries.set(key, { name: spot.country || 'Otros', flag: spot.countryFlag || '🌍', spots: [] });
+    countries.get(key).spots.push(spot);
+  });
+  els.spotSelector.replaceChildren(...[...countries.values()].map(country => {
+    const group = document.createElement('section');
+    group.className = 'country-group';
+    const heading = document.createElement('h3');
+    heading.className = 'country-group__heading';
+    heading.innerHTML = `<span>${country.flag}</span>${country.name}<small>${country.spots.length} ${country.spots.length === 1 ? 'spot' : 'spots'}</small>`;
+    const grid = document.createElement('div');
+    grid.className = 'country-group__spots';
+    grid.replaceChildren(...country.spots.map(spot => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = `spot-card${spot.id === state.activeSpot?.id ? ' active' : ''}`;
+      button.setAttribute('aria-pressed', String(spot.id === state.activeSpot?.id));
+      button.innerHTML = `<span class="spot-card__icon">${spot.emoji}</span><span><b>${spot.name}</b><small>${spot.region} · ${spot.speciesCount} especies</small></span><i>✓</i>`;
+      button.addEventListener('click', () => loadSpot(spot.id));
+      return button;
+    }));
+    group.append(heading, grid);
+    return group;
   }));
 }
 async function loadSpot(id) {
