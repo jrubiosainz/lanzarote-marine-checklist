@@ -55,7 +55,7 @@
 
     <section class="catalog-heading">
       <div><p class="eyebrow dark">CATÁLOGO VISUAL</p><h2 id="catalogTitle">Todas las especies</h2></div>
-      <span id="resultCount" class="result-count"></span>
+      <div class="catalog-meta"><span id="catalogScope" class="catalog-scope" hidden></span><span id="resultCount" class="result-count"></span></div>
     </section>
     <section id="speciesGrid" class="species-grid" aria-label="Catálogo de especies"></section>
     <div id="emptyState" class="empty" hidden><span>🐚</span><h3>No encontramos esa especie</h3><p>Prueba con otro nombre o categoría.</p></div>
@@ -70,12 +70,20 @@
   <aside id="oceanCompanion" class="ocean-companion" aria-live="polite">
     <div id="companionCard" class="companion-card" hidden>
       <button id="closeCompanion" class="companion-card__close" type="button" aria-label="Cerrar">×</button>
-      <p class="eyebrow dark">TU COMPAÑERO MARINO</p>
+      <p class="eyebrow dark">TU COMPAÑERO GLOBAL</p>
       <h2 id="companionName">Erizo curioso</h2>
-      <p id="companionMessage">Cada avistamiento le ayuda a evolucionar.</p>
+      <p id="companionMessage">Cada animal y cada spot le ayudan a evolucionar.</p>
+      <div id="companionStats" class="companion-stats" aria-label="Estadísticas globales"></div>
       <div class="companion-card__progress"><span id="companionProgress"></span></div>
       <small id="companionNext">Avista 1 especie para descubrir su próxima forma</small>
       <div id="companionJourney" class="companion-journey" aria-label="Evoluciones marinas"></div>
+      <div id="companionBadges" class="companion-badges" aria-label="Badges por categoría"></div>
+      <details class="level-guide" open>
+        <summary>Tabla de niveles y requisitos</summary>
+        <div class="level-guide__scroll">
+          <table><thead><tr><th>Nivel</th><th>Compañero</th><th>Necesitas</th></tr></thead><tbody id="companionLevels"></tbody></table>
+        </div>
+      </details>
     </div>
     <button id="companionBubble" class="companion-bubble" type="button" aria-expanded="false" aria-controls="companionCard">
       <span class="companion-bubble__shine"></span>
@@ -101,6 +109,7 @@
       <p class="eyebrow dark">NUEVO LUGAR</p>
       <h3>Añadir un spot</h3>
       <p id="spotCoordinatesLabel">Completa los datos del punto elegido en el mapa.</p>
+      <div id="detectedRegion" class="detected-region"></div>
       <label>Nombre del spot<input id="newSpotName" name="name" required maxlength="60" placeholder="Ej. Cala Macarella" /></label>
       <div class="form-row"><label>Región<input id="newSpotRegion" name="region" maxlength="60" placeholder="Menorca" /></label><label>País<input id="newSpotCountry" name="country" required maxlength="60" placeholder="España" /></label></div>
       <input id="newSpotLat" name="lat" type="hidden" /><input id="newSpotLng" name="lng" type="hidden" />
@@ -126,7 +135,7 @@
   <template id="cardTemplate">
     <article class="species-card">
       <button class="species-card__toggle" type="button">
-        <div class="photo-wrap"><img class="species-card__image" loading="lazy" decoding="async" alt="" /><span class="seen-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span><span class="category-badge"></span></div>
+        <div class="photo-wrap"><img class="species-card__image" loading="lazy" decoding="async" alt="" /><span class="seen-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span><span class="presence-badge" hidden></span><span class="category-badge"></span></div>
         <div class="species-card__body"><h3></h3><p class="latin"></p><p class="habitat"></p><span class="mark-label"><i></i><b>Marcar como vista</b></span></div>
       </button>
       <a class="species-card__info" target="_blank" rel="noopener noreferrer" aria-label="Ver ficha y fuente de la imagen">i</a>

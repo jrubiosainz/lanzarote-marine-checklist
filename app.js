@@ -5,21 +5,28 @@ const CUSTOM_SPECIES_KEY = 'snorkel-checklist-custom-species-v1';
 const LEGACY_KEYS = ['lanzarote-marine-seen-v1', 'lanzar…n-v1'];
 const CATEGORY_ICONS = {
   'Peces': '🐟', 'Rayas y tiburones': '🦈', 'Tortugas': '🐢', 'Moluscos': '🐙',
-  'Crustáceos': '🦀', 'Equinodermos': '⭐', 'Cnidarios y otros': '🪸'
+  'Crustáceos': '🦀', 'Equinodermos': '⭐', 'Cnidarios y otros': '🪸',
+  'Mamíferos marinos': '🐬', 'Medusas': '🪼', 'Esponjas y tunicados': '🧽',
+  'Gusanos marinos': '🪱', 'Algas y fanerógamas': '🌿'
 };
 const CATEGORIES = Object.keys(CATEGORY_ICONS);
 const COMPANION_STAGES = [
-  { count: 0, name: 'Erizo curioso', icon: '✺', color: '#9b6ec7', message: 'Pequeñito, paciente y listo para empezar su aventura.' },
-  { count: 1, name: 'Estrella exploradora', icon: '★', color: '#f2a45f', message: '¡Tu primer avistamiento le ha dado una forma nueva!' },
-  { count: 3, name: 'Alevín valiente', icon: '◖', color: '#62c8d6', message: 'Ya nada entre las rocas buscando nuevos amigos.' },
-  { count: 5, name: 'Pez tropical', icon: '🐠', color: '#f2a44f', message: 'Sus colores aparecen mientras crece tu colección.' },
-  { count: 8, name: 'Caballito de mar', icon: '♞', color: '#e6a55d', message: 'Se agarra a las algas y vigila cada rincón.' },
-  { count: 12, name: 'Pulpo ingenioso', icon: '🐙', color: '#b883ce', message: 'Curioso, flexible y cada vez más experto.' },
-  { count: 18, name: 'Tortuga viajera', icon: '🐢', color: '#58b98e', message: 'Tu pequeña colección ya recorre grandes distancias.' },
-  { count: 26, name: 'Manta elegante', icon: '◆', color: '#628da9', message: 'Planea silenciosa sobre el fondo del océano.' },
-  { count: 36, name: 'Delfín juguetón', icon: '🐬', color: '#4f9fc2', message: 'Tu experiencia marina ya se nota desde lejos.' },
-  { count: 45, name: 'Tiburón guardián', icon: '🦈', color: '#577c93', message: 'Casi has dominado este spot. Solo queda el gigante.' },
-  { count: Infinity, name: 'Ballena legendaria', icon: '🐋', color: '#3d7ca5', message: '¡Has visto todo el catálogo de este spot!' }
+  { animals: 0, spots: 0, name: 'Erizo curioso', icon: '✺', color: '#9b6ec7', message: 'Listo para descubrir el primer rincón del océano.' },
+  { animals: 1, spots: 1, name: 'Estrella exploradora', icon: '★', color: '#f2a45f', message: 'Tu primer avistamiento ya brilla en el mapa.' },
+  { animals: 5, spots: 1, name: 'Alevín valiente', icon: '◖', color: '#62c8d6', message: 'Empieza a reconocer a sus vecinos marinos.' },
+  { animals: 12, spots: 2, name: 'Pez tropical', icon: '🐠', color: '#f2a44f', message: 'Sus colores crecen al explorar aguas distintas.' },
+  { animals: 25, spots: 3, name: 'Caballito viajero', icon: '♞', color: '#e6a55d', message: 'Ya conoce varios refugios bajo la superficie.' },
+  { animals: 45, spots: 4, name: 'Pulpo cartógrafo', icon: '🐙', color: '#b883ce', message: 'Conecta especies, costas y escondites.' },
+  { animals: 70, spots: 5, name: 'Tortuga oceánica', icon: '🐢', color: '#58b98e', message: 'Tu colección empieza a cruzar mares.' },
+  { animals: 100, spots: 7, name: 'Manta navegante', icon: '◆', color: '#628da9', message: 'Planea sobre un mapa lleno de recuerdos.' },
+  { animals: 140, spots: 9, name: 'Delfín naturalista', icon: '🐬', color: '#4f9fc2', message: 'Observa patrones que otros pasan por alto.' },
+  { animals: 180, spots: 12, name: 'Ballena legendaria', icon: '🐋', color: '#3d7ca5', message: 'Una vida entera de océano reunida en tu bitácora.' }
+];
+const BADGE_GROUPS = [
+  { name: 'Fauna', icon: '🐟', metric: 'animals', badges: [[1, 'Primer encuentro'], [10, 'Cardumen'], [25, 'Naturalista'], [50, 'Gran observador'], [100, 'Enciclopedia viva']] },
+  { name: 'Exploración', icon: '📍', metric: 'spots', badges: [[1, 'Primera inmersión'], [3, 'Ruta costera'], [5, 'Saltamares'], [8, 'Cartógrafo oceánico'], [12, 'Vuelta al mundo']] },
+  { name: 'Diversidad', icon: '◉', metric: 'categories', badges: [[3, 'Mirada curiosa'], [5, 'Ecosistemas'], [8, 'Biodiversidad'], [12, 'Árbol de la vida']] },
+  { name: 'Países', icon: '🌍', metric: 'countries', badges: [[2, 'Dos orillas'], [4, 'Pasaporte azul'], [6, 'Sin fronteras']] }
 ];
 
 function readJson(key, fallback) {
@@ -55,6 +62,8 @@ function countryFlag(country) {
   if (key.includes('portugal')) return '🇵🇹';
   if (key.includes('francia') || key.includes('france')) return '🇫🇷';
   if (key.includes('italia') || key.includes('italy')) return '🇮🇹';
+  if (key.includes('jordania') || key.includes('jordan')) return '🇯🇴';
+  if (key.includes('croacia') || key.includes('croatia')) return '🇭🇷';
   return '🌍';
 }
 function deterministicNumber(text, salt = 0) {
@@ -64,11 +73,11 @@ function deterministicNumber(text, salt = 0) {
 }
 
 const state = {
-  spots: [], species: [], activeSpot: null,
+  spots: [], regions: [], species: [], activeSpot: null,
   seenBySpot: readJson(STORAGE_KEY, {}),
   customSpots: readJson(CUSTOM_SPOTS_KEY, []),
   customSpecies: readJson(CUSTOM_SPECIES_KEY, {}),
-  category: 'Todas', query: '', pickingSpot: false
+  category: 'Todas', query: '', pickingSpot: false, pendingRegion: null
 };
 if (!state.seenBySpot || Array.isArray(state.seenBySpot)) state.seenBySpot = {};
 if (!Array.isArray(state.customSpots)) state.customSpots = [];
@@ -88,6 +97,7 @@ const els = {
   total: document.querySelector('#totalCount'), percentage: document.querySelector('#percentage'),
   bar: document.querySelector('#progressBar'), results: document.querySelector('#resultCount'),
   title: document.querySelector('#catalogTitle'), empty: document.querySelector('#emptyState'),
+  catalogScope: document.querySelector('#catalogScope'),
   template: document.querySelector('#cardTemplate'), reset: document.querySelector('#resetButton'),
   resetDialog: document.querySelector('#resetDialog'), confirmReset: document.querySelector('#confirmReset'),
   spotSelector: document.querySelector('#spotSelector'), spotName: document.querySelector('#spotName'),
@@ -101,9 +111,12 @@ const els = {
   companionLevel: document.querySelector('#companionLevel'), companionName: document.querySelector('#companionName'),
   companionMessage: document.querySelector('#companionMessage'), companionNext: document.querySelector('#companionNext'),
   companionProgress: document.querySelector('#companionProgress'), companionJourney: document.querySelector('#companionJourney'),
+  companionStats: document.querySelector('#companionStats'), companionBadges: document.querySelector('#companionBadges'),
+  companionLevels: document.querySelector('#companionLevels'),
   closeCompanion: document.querySelector('#closeCompanion'), spotDialog: document.querySelector('#spotDialog'),
   spotForm: document.querySelector('#spotForm'), cancelSpot: document.querySelector('#cancelSpot'),
   spotCoordinates: document.querySelector('#spotCoordinatesLabel'), newSpotName: document.querySelector('#newSpotName'),
+  detectedRegion: document.querySelector('#detectedRegion'),
   newSpotRegion: document.querySelector('#newSpotRegion'), newSpotCountry: document.querySelector('#newSpotCountry'),
   newSpotLat: document.querySelector('#newSpotLat'), newSpotLng: document.querySelector('#newSpotLng'),
   speciesDialog: document.querySelector('#speciesDialog'), speciesForm: document.querySelector('#speciesForm'),
@@ -120,6 +133,7 @@ let map;
 let markerLayer;
 let renderedCompanionStage = null;
 let aquariumRenderToken = 0;
+let companionRenderToken = 0;
 
 function seenSet(spotId = state.activeSpot?.id) {
   return new Set(spotId ? state.seenBySpot[spotId] || [] : []);
@@ -131,16 +145,17 @@ function saveSeen(set, spotId = state.activeSpot?.id) {
 }
 async function baseSpeciesFor(spot) {
   if (!spot?.catalog) return [];
-  if (!baseCatalogCache.has(spot.id)) {
-    baseCatalogCache.set(spot.id, fetch(spot.catalog).then(response => {
+  const cacheKey = spot.catalog;
+  if (!baseCatalogCache.has(cacheKey)) {
+    baseCatalogCache.set(cacheKey, fetch(spot.catalog).then(response => {
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       return response.json();
     }).catch(error => {
-      baseCatalogCache.delete(spot.id);
+      baseCatalogCache.delete(cacheKey);
       throw error;
     }));
   }
-  return baseCatalogCache.get(spot.id);
+  return baseCatalogCache.get(cacheKey);
 }
 async function speciesFor(spot) {
   const base = await baseSpeciesFor(spot);
@@ -148,6 +163,28 @@ async function speciesFor(spot) {
 }
 function spotSpeciesCount(spot) {
   return Number(spot.speciesCount || 0) + (state.customSpecies[spot.id]?.length || 0);
+}
+function regionForCoordinates(coordinates) {
+  if (!Array.isArray(coordinates) || coordinates.length !== 2) return null;
+  const [lat, lng] = coordinates.map(Number);
+  return state.regions.find(region => {
+    if (!Array.isArray(region.bounds) || region.bounds.length !== 2) return false;
+    const [[south, west], [north, east]] = region.bounds;
+    return [south, west, north, east].every(Number.isFinite) && lat >= south && lat <= north && lng >= west && lng <= east;
+  }) || null;
+}
+function enrichSpot(rawSpot) {
+  const region = state.regions.find(item => item.id === rawSpot.marineRegion) || regionForCoordinates(rawSpot.coordinates);
+  if (!region) return { ...rawSpot };
+  return {
+    ...rawSpot,
+    marineRegion: region.id,
+    marineRegionName: region.name,
+    catalog: rawSpot.catalog || region.catalog,
+    speciesCount: rawSpot.speciesCount || region.speciesCount,
+    catalogScope: rawSpot.catalogScope || (rawSpot.catalog ? 'spot-confirmed' : region.scope),
+    catalogSourceUrl: rawSpot.catalogSourceUrl || region.sourceUrl
+  };
 }
 
 function openImageDb() {
@@ -211,33 +248,59 @@ function updateProgress() {
   els.total.textContent = state.species.length;
   els.percentage.textContent = `${pct}%`;
   els.bar.style.width = `${pct}%`;
-  updateCompanion(count);
+  updateCompanion();
   renderAquarium();
 }
-function companionStageFor(count) {
-  if (state.species.length && count >= state.species.length) return COMPANION_STAGES.at(-1);
-  return [...COMPANION_STAGES].reverse().find(stage => Number.isFinite(stage.count) && count >= stage.count) || COMPANION_STAGES[0];
+function companionStageFor(stats) {
+  return [...COMPANION_STAGES].reverse().find(stage => stats.animals >= stage.animals && stats.spots >= stage.spots) || COMPANION_STAGES[0];
 }
-function updateCompanion(count) {
-  if (!state.activeSpot) return;
-  const stage = companionStageFor(count);
+async function globalStats() {
+  const entries = await aquariumEntries({ all: true });
+  return {
+    animals: entries.length,
+    spots: new Set(entries.map(entry => entry.spot.id)).size,
+    categories: new Set(entries.map(entry => entry.item.category)).size,
+    countries: new Set(entries.map(entry => entry.spot.countryCode || normalized(entry.spot.country))).size
+  };
+}
+function statChip(icon, value, label) {
+  const chip = document.createElement('span');
+  const strong = document.createElement('strong');
+  strong.textContent = `${icon} ${value}`;
+  const small = document.createElement('small');
+  small.textContent = label;
+  chip.append(strong, small);
+  return chip;
+}
+async function updateCompanion() {
+  const token = ++companionRenderToken;
+  const stats = await globalStats();
+  if (token !== companionRenderToken) return;
+  const stage = companionStageFor(stats);
   const stageIndex = COMPANION_STAGES.indexOf(stage);
   const next = COMPANION_STAGES[stageIndex + 1];
-  const nextCount = next?.count === Infinity ? state.species.length : next?.count;
-  const denominator = nextCount || state.species.length || 1;
-  const progress = stage === COMPANION_STAGES.at(-1) ? 100 : Math.min(100, count / denominator * 100);
+  const progress = next ? Math.min(100, stats.animals / next.animals * 100, stats.spots / next.spots * 100) : 100;
   const changed = renderedCompanionStage && renderedCompanionStage !== stage.name;
   els.companion.style.setProperty('--companion-color', stage.color);
+  els.companion.hidden = false;
   els.companionAnimal.textContent = stage.icon;
   els.companionAnimal.dataset.stage = String(stageIndex);
-  els.companionLevel.textContent = String(count);
+  els.companionLevel.textContent = `N${stageIndex + 1}`;
   els.companionName.textContent = stage.name;
   els.companionMessage.textContent = stage.message;
   els.companionProgress.style.width = `${progress}%`;
+  const requirements = next ? [
+    Math.max(0, next.animals - stats.animals) ? `${Math.max(0, next.animals - stats.animals)} animales` : '',
+    Math.max(0, next.spots - stats.spots) ? `${Math.max(0, next.spots - stats.spots)} spots` : ''
+  ].filter(Boolean) : [];
   els.companionNext.textContent = next
-    ? `Te faltan ${Math.max(0, nextCount - count)} para evolucionar a ${next.name}`
-    : `Ballena conseguida en ${state.activeSpot.name} · ${count}/${state.species.length}`;
-  els.companionBubble.setAttribute('aria-label', `${stage.name}: ${count} especies vistas. Abrir evolución.`);
+    ? `Para ${next.name}: ${requirements.length ? `faltan ${requirements.join(' y ')}` : 'requisitos completados'}`
+    : '¡Nivel máximo conseguido en tu aventura global!';
+  els.companionBubble.setAttribute('aria-label', `${stage.name}, nivel ${stageIndex + 1}: ${stats.animals} animales en ${stats.spots} spots. Abrir logros.`);
+  els.companionStats.replaceChildren(
+    statChip('🐟', stats.animals, 'animales'), statChip('📍', stats.spots, 'spots'),
+    statChip('◉', stats.categories, 'categorías'), statChip('🌍', stats.countries, 'países')
+  );
   els.companionJourney.replaceChildren(...COMPANION_STAGES.map((item, index) => {
     const dot = document.createElement('span');
     dot.textContent = item.icon;
@@ -245,6 +308,36 @@ function updateCompanion(count) {
     dot.className = index <= stageIndex ? 'unlocked' : '';
     if (index === stageIndex) dot.classList.add('current');
     return dot;
+  }));
+  els.companionBadges.replaceChildren(...BADGE_GROUPS.map(group => {
+    const section = document.createElement('section');
+    const title = document.createElement('h3');
+    title.textContent = `${group.icon} ${group.name}`;
+    const list = document.createElement('div');
+    list.className = 'badge-list';
+    group.badges.forEach(([required, name]) => {
+      const badge = document.createElement('span');
+      const unlocked = stats[group.metric] >= required;
+      badge.className = unlocked ? 'unlocked' : '';
+      badge.title = `${name}: ${required} ${group.name.toLowerCase()}`;
+      badge.textContent = `${unlocked ? '✓' : '○'} ${name}`;
+      list.append(badge);
+    });
+    section.append(title, list);
+    return section;
+  }));
+  els.companionLevels.replaceChildren(...COMPANION_STAGES.map((item, index) => {
+    const row = document.createElement('tr');
+    if (index === stageIndex) row.className = 'current';
+    const level = document.createElement('th');
+    level.scope = 'row';
+    level.textContent = `${item.icon} N${index + 1}`;
+    const name = document.createElement('td');
+    name.textContent = item.name;
+    const requirement = document.createElement('td');
+    requirement.textContent = `${item.animals} animales · ${item.spots} spots`;
+    row.append(level, name, requirement);
+    return row;
   }));
   if (changed) {
     els.companionBubble.classList.remove('evolve');
@@ -255,8 +348,8 @@ function updateCompanion(count) {
   renderedCompanionStage = stage.name;
 }
 
-async function aquariumEntries() {
-  const spots = state.activeSpot ? [state.activeSpot] : state.spots;
+async function aquariumEntries({ all = false } = {}) {
+  const spots = all || !state.activeSpot ? state.spots : [state.activeSpot];
   const entries = [];
   await Promise.all(spots.map(async spot => {
     const seen = seenSet(spot.id);
@@ -379,6 +472,12 @@ function createCard(item, index) {
   card.querySelector('.latin').textContent = item.scientificName || 'Especie añadida por ti';
   card.querySelector('.habitat').textContent = item.habitat || 'Hábitat por descubrir';
   card.querySelector('.category-badge').textContent = `${CATEGORY_ICONS[item.category] || '◉'} ${item.category}`;
+  const presence = card.querySelector('.presence-badge');
+  if (item.presence === 'regional-probable') {
+    presence.hidden = false;
+    presence.textContent = 'POSIBLE EN LA REGIÓN';
+    presence.title = 'Presencia regional compatible; no confirma una observación en este punto exacto';
+  }
   setCardImage(card, image, item);
   const source = safeUrl(item.sourceUrl);
   if (source) {
@@ -500,6 +599,11 @@ function initMap() {
     els.newSpotLat.value = event.latlng.lat.toFixed(6);
     els.newSpotLng.value = event.latlng.lng.toFixed(6);
     els.spotCoordinates.textContent = `Ubicación: ${event.latlng.lat.toFixed(4)}, ${event.latlng.lng.toFixed(4)}`;
+    state.pendingRegion = regionForCoordinates([event.latlng.lat, event.latlng.lng]);
+    els.detectedRegion.className = `detected-region${state.pendingRegion ? ' matched' : ''}`;
+    els.detectedRegion.textContent = state.pendingRegion
+      ? `✓ Región marina detectada: ${state.pendingRegion.name}. Aplicaremos automáticamente su catálogo orientativo de ${state.pendingRegion.speciesCount} especies.`
+      : '○ Esta zona todavía no tiene catálogo regional. El spot se creará vacío y podrás añadir su fauna manualmente.';
     els.spotDialog.showModal();
     setTimeout(() => els.newSpotName.focus(), 50);
   });
@@ -519,12 +623,15 @@ async function loadSpot(id, { scroll = true } = {}) {
     els.spotName.textContent = spot.name;
     els.spotEyebrow.textContent = spot.eyebrow || `SPOT MARINO · ${String(spot.country || '').toUpperCase()}`;
     els.spotDescription.textContent = spot.description || `Tu checklist personal de fauna en ${spot.name}.`;
+    const regional = spot.catalogScope === 'regional-probable';
+    els.catalogScope.hidden = !regional;
+    els.catalogScope.textContent = regional ? `◌ Catálogo regional orientativo · ${spot.marineRegionName || 'zona marina'}` : '';
+    els.catalogScope.title = regional ? 'Estas especies están documentadas en la región y son compatibles con sus hábitats, pero no todas están confirmadas en este spot.' : '';
     document.documentElement.style.setProperty('--spot-accent', spot.accent || '#67e2bd');
     localStorage.setItem(ACTIVE_SPOT_KEY, spot.id);
     els.catalogArea.hidden = false;
     els.reset.hidden = false;
-    // The hero aquarium replaces the old floating companion without covering content.
-    els.companion.hidden = true;
+    els.companion.hidden = false;
     els.globalAquarium.classList.remove('active');
     renderSpots();
     renderMapMarkers();
@@ -552,12 +659,13 @@ function showGlobalAquarium({ moveMap = false } = {}) {
   els.spotDescription.textContent = 'Tu acuario reúne todas las especies que has encontrado. Elige un spot para explorar su fauna.';
   els.catalogArea.hidden = true;
   els.reset.hidden = true;
-  els.companion.hidden = true;
+  els.companion.hidden = false;
   els.companionCard.hidden = true;
   els.globalAquarium.classList.add('active');
   renderSpots();
   renderMapMarkers();
   renderAquarium();
+  updateCompanion();
   if (moveMap) map?.flyTo([23, -20], 2, { duration: .7 });
 }
 
@@ -634,17 +742,21 @@ async function submitSpot(event) {
   const name = els.newSpotName.value.trim();
   const country = els.newSpotCountry.value.trim();
   if (!name || !country || !Number.isFinite(lat) || !Number.isFinite(lng)) return;
-  const spot = {
+  const spot = enrichSpot({
     id: uid('custom-spot'), name: name.slice(0, 60), region: els.newSpotRegion.value.trim().slice(0, 60),
     country: country.slice(0, 60), countryFlag: countryFlag(country), coordinates: [Math.max(-90, Math.min(90, lat)), Math.max(-180, Math.min(180, lng))],
     eyebrow: `SPOT PERSONAL · ${country.toUpperCase().slice(0, 40)}`,
-    description: `Tu checklist personal de fauna marina en ${name}.`, speciesCount: 0, emoji: '📍', accent: '#67e2bd', custom: true
-  };
+    description: state.pendingRegion
+      ? `Fauna posible de ${state.pendingRegion.name}, heredada automáticamente para tu spot ${name}.`
+      : `Tu checklist personal de fauna marina en ${name}.`,
+    speciesCount: 0, emoji: '📍', accent: '#67e2bd', custom: true
+  });
   state.customSpots.push(spot);
   state.spots.push(spot);
   writeJson(CUSTOM_SPOTS_KEY, state.customSpots);
   els.spotDialog.close();
   els.spotForm.reset();
+  state.pendingRegion = null;
   renderSpots();
   renderMapMarkers();
   map?.flyTo(spot.coordinates, 10, { duration: .8 });
@@ -669,17 +781,20 @@ els.closeCompanion.addEventListener('click', () => {
 });
 els.globalAquarium.addEventListener('click', () => showGlobalAquarium({ moveMap: true }));
 els.addSpot.addEventListener('click', toggleSpotPicker);
-els.cancelSpot.addEventListener('click', () => { els.spotDialog.close(); els.spotForm.reset(); });
+els.cancelSpot.addEventListener('click', () => { els.spotDialog.close(); els.spotForm.reset(); state.pendingRegion = null; });
 els.spotForm.addEventListener('submit', submitSpot);
 els.cancelSpecies.addEventListener('click', () => els.speciesDialog.close());
 els.speciesForm.addEventListener('submit', submitSpecies);
 document.addEventListener('visibilitychange', () => els.aquarium.classList.toggle('paused', document.hidden));
 
 try {
-  const response = await fetch('spots.json');
-  if (!response.ok) throw new Error(`HTTP ${response.status}`);
-  const builtInSpots = await response.json();
-  state.spots = [...builtInSpots, ...state.customSpots].filter(spot => Array.isArray(spot.coordinates));
+  const [spotsResponse, regionsResponse] = await Promise.all([fetch('spots.json'), fetch('regions.json')]);
+  if (!spotsResponse.ok || !regionsResponse.ok) throw new Error(`HTTP ${spotsResponse.status}/${regionsResponse.status}`);
+  state.regions = await regionsResponse.json();
+  const builtInSpots = await spotsResponse.json();
+  state.customSpots = state.customSpots.map(enrichSpot);
+  writeJson(CUSTOM_SPOTS_KEY, state.customSpots);
+  state.spots = [...builtInSpots, ...state.customSpots].filter(spot => Array.isArray(spot.coordinates)).map(enrichSpot);
   initMap();
   renderSpots();
   const savedSpot = localStorage.getItem(ACTIVE_SPOT_KEY);

@@ -1,0 +1,182 @@
+[
+  {
+    "id": "gulf-aqaba-amphiprion-bicinctus",
+    "commonNameEs": "Pez payaso del mar Rojo",
+    "scientificName": "Amphiprion bicinctus",
+    "category": "Peces",
+    "habitat": "Anémonas de arrecife coralino",
+    "image": "images/regions/gulf-aqaba/amphiprion-bicinctus.jpg",
+    "sourceUrl": "https://www.inaturalist.org/taxa/343249",
+    "presence": "regional-probable"
+  },
+  {
+    "id": "gulf-aqaba-chaetodon-semilarvatus",
+    "commonNameEs": "Pez mariposa enmascarado",
+    "scientificName": "Chaetodon semilarvatus",
+    "category": "Peces",
+    "habitat": "Arrecifes coralinos someros",
+    "image": "images/regions/gulf-aqaba/chaetodon-semilarvatus.jpg",
+    "sourceUrl": "https://www.inaturalist.org/taxa/97199",
+    "presence": "regional-probable"
+  },
+  {
+    "id": "gulf-aqaba-chaetodon-paucifasciatus",
+    "commonNameEs": "Pez mariposa de Eritrea",
+    "scientificName": "Chaetodon paucifasciatus",
+    "category": "Peces",
+    "habitat": "Arrecife y coral duro",
+    "image": "images/regions/gulf-aqaba/chaetodon-paucifasciatus.jpg",
+    "sourceUrl": "https://www.inaturalist.org/taxa/97187",
+    "presence": "regional-probable"
+  },
+  {
+    "id": "gulf-aqaba-acanthurus-sohal",
+    "commonNameEs": "Pez cirujano sohal",
+    "scientificName": "Acanthurus sohal",
+    "category": "Peces",
+    "habitat": "Plataformas arrecifales expuestas",
+    "image": "images/regions/gulf-aqaba/acanthurus-sohal.jpg",
+    "sourceUrl": "https://www.inaturalist.org/taxa/187006",
+    "presence": "regional-probable"
+  },
+  {
+    "id": "gulf-aqaba-zebrasoma-xanthurum",
+    "commonNameEs": "Cirujano púrpura",
+    "scientificName": "Zebrasoma xanthurum",
+    "category": "Peces",
+    "habitat": "Arrecifes ricos en algas",
+    "image": "images/regions/gulf-aqaba/zebrasoma-xanthurum.jpg",
+    "sourceUrl": "https://www.inaturalist.org/taxa/52458",
+    "presence": "regional-probable"
+  },
+  {
+    "id": "gulf-aqaba-pseudanthias-squamipinnis",
+    "commonNameEs": "Anthias de cola de lira",
+    "scientificName": "Pseudanthias squamipinnis",
+    "category": "Peces",
+    "habitat": "Cardúmenes sobre coral y paredes",
+    "image": "images/regions/gulf-aqaba/pseudanthias-squamipinnis.jpg",
+    "sourceUrl": "https://www.inaturalist.org/taxa/127530",
+    "presence": "regional-probable"
+  },
+  {
+    "id": "gulf-aqaba-cetoscarus-bicolor",
+    "commonNameEs": "Pez loro bicolor",
+    "scientificName": "Cetoscarus bicolor",
+    "category": "Peces",
+    "habitat": "Arrecife coralino y lagunas",
+    "image": "images/regions/gulf-aqaba/cetoscarus-bicolor.jpeg",
+    "sourceUrl": "https://www.inaturalist.org/taxa/97097",
+    "presence": "regional-probable"
+  },
+  {
+    "id": "gulf-aqaba-pterois-miles",
+    "commonNameEs": "Pez león común",
+    "scientificName": "Pterois miles",
+    "category": "Peces",
+    "habitat": "Grietas y salientes del arrecife",
+    "image": "images/regions/gulf-aqaba/pterois-miles.jpg",
+    "sourceUrl": "https://www.inaturalist.org/taxa/123459",
+    "presence": "regional-probable"
+  },
+  {
+    "id": "gulf-aqaba-gymnothorax-javanicus",
+    "commonNameEs": "Morena gigante",
+    "scientificName": "Gymnothorax javanicus",
+    "category": "Peces",
+    "habitat": "Cuevas y grietas coralinas",
+    "image": "images/regions/gulf-aqaba/gymnothorax-javanicus.jpg",
+    "sourceUrl": "https://www.inaturalist.org/taxa/121000",
+    "presence": "regional-probable"
+  },
+  {
+    "id": "gulf-aqaba-eretmochelys-imbricata",
+    "commonNameEs": "Tortuga carey",
+    "scientificName": "Eretmochelys imbricata",
+    "category": "Tortugas",
+    "habitat": "Arrecifes coralinos",
+    "image": "images/holbox/tortuga-carey.jpeg",
+    "sourceUrl": "https://www.inaturalist.org/taxa/39672",
+    "presence": "regional-probable"
+  },
+  {
+    "id": "gulf-aqaba-chelonia-mydas",
+    "commonNameEs": "Tortuga verde",
+    "scientificName": "Chelonia mydas",
+    "category": "Tortugas",
+    "habitat": "Praderas marinas y arrecife",
+    "image": "images/holbox/tortuga-verde.jpg",
+    "sourceUrl": "https://www.inaturalist.org/taxa/39659",
+    "presence": "regional-probable"
+  },
+  {
+    "id": "gulf-aqaba-taeniura-lymma",
+    "commonNameEs": "Raya de puntos azules",
+    "scientificName": "Taeniura lymma",
+    "category": "Rayas y tiburones",
+    "habitat": "Arena junto al arrecife",
+    "image": "images/regions/gulf-aqaba/taeniura-lymma.jpg",
+    "sourceUrl": "https://www.inaturalist.org/taxa/113735",
+    "presence": "regional-probable"
+  },
+  {
+    "id": "gulf-aqaba-balistoides-viridescens",
+    "commonNameEs": "Pez ballesta titán",
+    "scientificName": "Balistoides viridescens",
+    "category": "Peces",
+    "habitat": "Arrecifes y zonas arenosas",
+    "image": "images/regions/gulf-aqaba/balistoides-viridescens.jpg",
+    "sourceUrl": "https://www.inaturalist.org/taxa/123392",
+    "presence": "regional-probable"
+  },
+  {
+    "id": "gulf-aqaba-tridacna-maxima",
+    "commonNameEs": "Almeja gigante pequeña",
+    "scientificName": "Tridacna maxima",
+    "category": "Moluscos",
+    "habitat": "Fijada al coral iluminado",
+    "image": "images/regions/gulf-aqaba/tridacna-maxima.jpeg",
+    "sourceUrl": "https://www.inaturalist.org/taxa/50589",
+    "presence": "regional-probable"
+  },
+  {
+    "id": "gulf-aqaba-diadema-setosum",
+    "commonNameEs": "Erizo diadema del Indo-Pacífico",
+    "scientificName": "Diadema setosum",
+    "category": "Equinodermos",
+    "habitat": "Roca y arrecife somero",
+    "image": "images/regions/gulf-aqaba/diadema-setosum.jpg",
+    "sourceUrl": "https://www.inaturalist.org/taxa/199812",
+    "presence": "regional-probable"
+  },
+  {
+    "id": "gulf-aqaba-acropora-hemprichii",
+    "commonNameEs": "Coral cuerno de ciervo",
+    "scientificName": "Acropora hemprichii",
+    "category": "Cnidarios y otros",
+    "habitat": "Arrecife coralino iluminado",
+    "image": "images/regions/gulf-aqaba/acropora-hemprichii.jpeg",
+    "sourceUrl": "https://www.inaturalist.org/taxa/93268",
+    "presence": "regional-probable"
+  },
+  {
+    "id": "gulf-aqaba-halophila-stipulacea",
+    "commonNameEs": "Halófila del mar Rojo",
+    "scientificName": "Halophila stipulacea",
+    "category": "Algas y fanerógamas",
+    "habitat": "Praderas marinas arenosas",
+    "image": "images/regions/gulf-aqaba/halophila-stipulacea.jpg",
+    "sourceUrl": "https://www.inaturalist.org/taxa/131137",
+    "presence": "regional-probable"
+  },
+  {
+    "id": "gulf-aqaba-tursiops-aduncus",
+    "commonNameEs": "Delfín mular del Indo-Pacífico",
+    "scientificName": "Tursiops aduncus",
+    "category": "Mamíferos marinos",
+    "habitat": "Aguas costeras abiertas del golfo",
+    "image": "images/regions/gulf-aqaba/tursiops-aduncus.jpg",
+    "sourceUrl": "https://www.inaturalist.org/taxa/41481",
+    "presence": "regional-probable"
+  }
+]

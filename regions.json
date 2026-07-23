@@ -1,0 +1,47 @@
+[
+  {
+    "id": "canary-islands",
+    "name": "Macaronesia · Islas Canarias",
+    "bounds": [[27.0, -19.0], [30.2, -12.0]],
+    "catalog": "data/lanzarote.json",
+    "speciesCount": 54,
+    "scope": "regional-probable",
+    "sourceUrl": "https://www.marinespecies.org/"
+  },
+  {
+    "id": "cantabrian-sea",
+    "name": "Atlántico NE · Mar Cantábrico",
+    "bounds": [[42.5, -10.0], [44.6, -1.2]],
+    "catalog": "data/castro-urdiales.json",
+    "speciesCount": 60,
+    "scope": "regional-probable",
+    "sourceUrl": "https://www.marinespecies.org/"
+  },
+  {
+    "id": "mexican-caribbean",
+    "name": "Caribe mexicano · Arrecife Mesoamericano",
+    "bounds": [[18.0, -88.6], [22.1, -85.7]],
+    "catalog": "data/cancun.json",
+    "speciesCount": 36,
+    "scope": "regional-probable",
+    "sourceUrl": "https://www.marinespecies.org/"
+  },
+  {
+    "id": "gulf-of-aqaba",
+    "name": "Mar Rojo · Golfo de Aqaba",
+    "bounds": [[28.8, 34.7], [30.2, 35.1]],
+    "catalog": "data/gulf-aqaba.json",
+    "speciesCount": 18,
+    "scope": "regional-probable",
+    "sourceUrl": "https://aseza.jo/EN/Pages/Aqaba_Marine_Reserve"
+  },
+  {
+    "id": "adriatic-croatia",
+    "name": "Mediterráneo · Mar Adriático",
+    "bounds": [[40.8, 12.0], [46.1, 20.1]],
+    "catalog": "data/adriatic.json",
+    "speciesCount": 25,
+    "scope": "regional-probable",
+    "sourceUrl": "https://www.marineregions.org/gazetteer.php?p=details&id=3314"
+  }
+]

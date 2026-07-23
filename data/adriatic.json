@@ -1,0 +1,252 @@
+[
+  {
+    "id": "adriatic-chromis-chromis",
+    "commonNameEs": "Castañuela",
+    "scientificName": "Chromis chromis",
+    "category": "Peces",
+    "habitat": "Bancos sobre roca y praderas someras",
+    "image": "images/regions/adriatic/chromis-chromis.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Chromis_chromis",
+    "presence": "regional-probable"
+  },
+  {
+    "id": "adriatic-coris-julis",
+    "commonNameEs": "Doncella",
+    "scientificName": "Coris julis",
+    "category": "Peces",
+    "habitat": "Fondos rocosos y praderas marinas",
+    "image": "images/lanzarote/doncella.jpg",
+    "sourceUrl": "https://www.inaturalist.org/taxa/50968",
+    "presence": "regional-probable"
+  },
+  {
+    "id": "adriatic-sarpa-salpa",
+    "commonNameEs": "Salema",
+    "scientificName": "Sarpa salpa",
+    "category": "Peces",
+    "habitat": "Praderas y roca con algas",
+    "image": "images/lanzarote/salema.jpg",
+    "sourceUrl": "https://www.inaturalist.org/taxa/118663",
+    "presence": "regional-probable"
+  },
+  {
+    "id": "adriatic-diplodus-sargus",
+    "commonNameEs": "Sargo común",
+    "scientificName": "Diplodus sargus",
+    "category": "Peces",
+    "habitat": "Roca litoral y fondos mixtos",
+    "image": "images/lanzarote/sargo.jpg",
+    "sourceUrl": "https://www.inaturalist.org/taxa/118669",
+    "presence": "regional-probable"
+  },
+  {
+    "id": "adriatic-oblada-melanura",
+    "commonNameEs": "Oblada",
+    "scientificName": "Oblada melanura",
+    "category": "Peces",
+    "habitat": "Aguas abiertas junto a costa rocosa",
+    "image": "images/regions/adriatic/oblada-melanura.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Saddled_seabream",
+    "presence": "regional-probable"
+  },
+  {
+    "id": "adriatic-symphodus-tinca",
+    "commonNameEs": "Tordo verde",
+    "scientificName": "Symphodus tinca",
+    "category": "Peces",
+    "habitat": "Praderas y roquedos poco profundos",
+    "image": "images/regions/adriatic/symphodus-tinca.jpg",
+    "sourceUrl": "https://www.inaturalist.org/taxa/52554",
+    "presence": "regional-probable"
+  },
+  {
+    "id": "adriatic-serranus-scriba",
+    "commonNameEs": "Serrano escriba",
+    "scientificName": "Serranus scriba",
+    "category": "Peces",
+    "habitat": "Roca, cuevas y praderas",
+    "image": "images/regions/adriatic/serranus-scriba.jpg",
+    "sourceUrl": "https://www.inaturalist.org/taxa/118674",
+    "presence": "regional-probable"
+  },
+  {
+    "id": "adriatic-mullus-surmuletus",
+    "commonNameEs": "Salmonete de roca",
+    "scientificName": "Mullus surmuletus",
+    "category": "Peces",
+    "habitat": "Arena y grava junto a rocas",
+    "image": "images/lanzarote/salmonete.jpg",
+    "sourceUrl": "https://www.inaturalist.org/taxa/118619",
+    "presence": "regional-probable"
+  },
+  {
+    "id": "adriatic-muraena-helena",
+    "commonNameEs": "Morena mediterránea",
+    "scientificName": "Muraena helena",
+    "category": "Peces",
+    "habitat": "Grietas, cuevas y paredes rocosas",
+    "image": "images/regions/adriatic/muraena-helena.jpg",
+    "sourceUrl": "https://www.inaturalist.org/taxa/118590",
+    "presence": "regional-probable"
+  },
+  {
+    "id": "adriatic-dicentrarchus-labrax",
+    "commonNameEs": "Lubina",
+    "scientificName": "Dicentrarchus labrax",
+    "category": "Peces",
+    "habitat": "Bahías, costa y aguas salobres",
+    "image": "images/castro-urdiales/lubina.jpg",
+    "sourceUrl": "https://www.inaturalist.org/taxa/99269",
+    "presence": "regional-probable"
+  },
+  {
+    "id": "adriatic-sparus-aurata",
+    "commonNameEs": "Dorada",
+    "scientificName": "Sparus aurata",
+    "category": "Peces",
+    "habitat": "Arena, roca y praderas costeras",
+    "image": "images/regions/adriatic/sparus-aurata.jpeg",
+    "sourceUrl": "https://www.inaturalist.org/taxa/1494783",
+    "presence": "regional-probable"
+  },
+  {
+    "id": "adriatic-chelon-labrosus",
+    "commonNameEs": "Mújol de labios gruesos",
+    "scientificName": "Chelon labrosus",
+    "category": "Peces",
+    "habitat": "Bahías y aguas litorales someras",
+    "image": "images/regions/adriatic/chelon-labrosus.jpg",
+    "sourceUrl": "https://www.inaturalist.org/taxa/97345",
+    "presence": "regional-probable"
+  },
+  {
+    "id": "adriatic-epinephelus-marginatus",
+    "commonNameEs": "Mero mediterráneo",
+    "scientificName": "Epinephelus marginatus",
+    "category": "Peces",
+    "habitat": "Cuevas y grandes bloques rocosos",
+    "image": "images/lanzarote/mero.jpg",
+    "sourceUrl": "https://www.inaturalist.org/taxa/100119",
+    "presence": "regional-probable"
+  },
+  {
+    "id": "adriatic-conger-conger",
+    "commonNameEs": "Congrio",
+    "scientificName": "Conger conger",
+    "category": "Peces",
+    "habitat": "Grietas y cuevas, sobre todo al anochecer",
+    "image": "images/lanzarote/congrio.jpg",
+    "sourceUrl": "https://www.inaturalist.org/taxa/118589",
+    "presence": "regional-probable"
+  },
+  {
+    "id": "adriatic-dentex-dentex",
+    "commonNameEs": "Dentón",
+    "scientificName": "Dentex dentex",
+    "category": "Peces",
+    "habitat": "Roquedos y bordes de pradera",
+    "image": "images/regions/adriatic/dentex-dentex.jpeg",
+    "sourceUrl": "https://www.inaturalist.org/taxa/118654",
+    "presence": "regional-probable"
+  },
+  {
+    "id": "adriatic-sciaena-umbra",
+    "commonNameEs": "Corvina negra",
+    "scientificName": "Sciaena umbra",
+    "category": "Peces",
+    "habitat": "Cuevas, sombras y paredes",
+    "image": "images/regions/adriatic/sciaena-umbra.jpeg",
+    "sourceUrl": "https://www.inaturalist.org/taxa/118683",
+    "presence": "regional-probable"
+  },
+  {
+    "id": "adriatic-hippocampus-guttulatus",
+    "commonNameEs": "Caballito de mar narizón",
+    "scientificName": "Hippocampus guttulatus",
+    "category": "Peces",
+    "habitat": "Praderas y fondos protegidos",
+    "image": "images/castro-urdiales/caballito.jpg",
+    "sourceUrl": "https://www.inaturalist.org/taxa/102821",
+    "presence": "regional-probable"
+  },
+  {
+    "id": "adriatic-diplodus-annularis",
+    "commonNameEs": "Raspallón",
+    "scientificName": "Diplodus annularis",
+    "category": "Peces",
+    "habitat": "Praderas, arena y roca",
+    "image": "images/regions/adriatic/diplodus-annularis.jpg",
+    "sourceUrl": "https://www.inaturalist.org/taxa/118665",
+    "presence": "regional-probable"
+  },
+  {
+    "id": "adriatic-sepia-officinalis",
+    "commonNameEs": "Sepia común",
+    "scientificName": "Sepia officinalis",
+    "category": "Moluscos",
+    "habitat": "Arena, praderas y fondos mixtos",
+    "image": "images/lanzarote/sepia.jpg",
+    "sourceUrl": "https://www.inaturalist.org/taxa/151429",
+    "presence": "regional-probable"
+  },
+  {
+    "id": "adriatic-octopus-vulgaris",
+    "commonNameEs": "Pulpo común",
+    "scientificName": "Octopus vulgaris",
+    "category": "Moluscos",
+    "habitat": "Grietas y rocas con refugio",
+    "image": "images/lanzarote/pulpo.jpg",
+    "sourceUrl": "https://www.inaturalist.org/taxa/49315",
+    "presence": "regional-probable"
+  },
+  {
+    "id": "adriatic-paracentrotus-lividus",
+    "commonNameEs": "Erizo de mar violeta",
+    "scientificName": "Paracentrotus lividus",
+    "category": "Equinodermos",
+    "habitat": "Roca somera y praderas",
+    "image": "images/castro-urdiales/erizo-violeta.jpg",
+    "sourceUrl": "https://www.inaturalist.org/taxa/48032",
+    "presence": "regional-probable"
+  },
+  {
+    "id": "adriatic-apogon-imberbis",
+    "commonNameEs": "Pez cardenal",
+    "scientificName": "Apogon imberbis",
+    "category": "Peces",
+    "habitat": "Cuevas y extraplomos oscuros",
+    "image": "images/lanzarote/alfonsito.jpg",
+    "sourceUrl": "https://www.inaturalist.org/taxa/118514",
+    "presence": "regional-probable"
+  },
+  {
+    "id": "adriatic-scorpaena-porcus",
+    "commonNameEs": "Escórpora negra",
+    "scientificName": "Scorpaena porcus",
+    "category": "Peces",
+    "habitat": "Roca con buen camuflaje",
+    "image": "images/castro-urdiales/escorpora.jpg",
+    "sourceUrl": "https://www.inaturalist.org/taxa/118631",
+    "presence": "regional-probable"
+  },
+  {
+    "id": "adriatic-scorpaena-scrofa",
+    "commonNameEs": "Escórpora roja",
+    "scientificName": "Scorpaena scrofa",
+    "category": "Peces",
+    "habitat": "Fondos rocosos y mixtos",
+    "image": "images/castro-urdiales/cabracho.jpg",
+    "sourceUrl": "https://www.inaturalist.org/taxa/84861",
+    "presence": "regional-probable"
+  },
+  {
+    "id": "adriatic-posidonia-oceanica",
+    "commonNameEs": "Posidonia",
+    "scientificName": "Posidonia oceanica",
+    "category": "Algas y fanerógamas",
+    "habitat": "Praderas submarinas mediterráneas",
+    "image": "images/regions/adriatic/posidonia-oceanica.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Posidonia_oceanica",
+    "presence": "regional-probable"
+  }
+]
