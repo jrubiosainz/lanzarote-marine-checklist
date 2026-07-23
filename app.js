@@ -28,6 +28,15 @@ const BADGE_GROUPS = [
   { name: 'Diversidad', icon: '◉', metric: 'categories', badges: [[3, 'Mirada curiosa'], [5, 'Ecosistemas'], [8, 'Biodiversidad'], [12, 'Árbol de la vida']] },
   { name: 'Países', icon: '🌍', metric: 'countries', badges: [[2, 'Dos orillas'], [4, 'Pasaporte azul'], [6, 'Sin fronteras']] }
 ];
+const COUNTRY_META = {
+  ES: { name: 'España', flag: '🇪🇸', aliases: ['España', 'Espana', 'Spain'] },
+  MX: { name: 'México', flag: '🇲🇽', aliases: ['México', 'Mexico'] },
+  JO: { name: 'Jordania', flag: '🇯🇴', aliases: ['Jordania', 'Jordan'] },
+  HR: { name: 'Croacia', flag: '🇭🇷', aliases: ['Croacia', 'Croatia', 'Hrvatska'] },
+  PT: { name: 'Portugal', flag: '🇵🇹', aliases: ['Portugal'] },
+  FR: { name: 'Francia', flag: '🇫🇷', aliases: ['Francia', 'France'] },
+  IT: { name: 'Italia', flag: '🇮🇹', aliases: ['Italia', 'Italy'] }
+};
 
 function readJson(key, fallback) {
   try {
@@ -56,15 +65,23 @@ function safeUrl(value) {
   }
 }
 function countryFlag(country) {
+  return countryMeta(country)?.flag || '🌍';
+}
+function countryMeta(country, countryCode = '') {
+  const direct = COUNTRY_META[String(countryCode).toUpperCase()];
+  if (direct) return { code: String(countryCode).toUpperCase(), ...direct };
   const key = normalized(country);
-  if (key.includes('espana') || key.includes('spain')) return '🇪🇸';
-  if (key.includes('mexico')) return '🇲🇽';
-  if (key.includes('portugal')) return '🇵🇹';
-  if (key.includes('francia') || key.includes('france')) return '🇫🇷';
-  if (key.includes('italia') || key.includes('italy')) return '🇮🇹';
-  if (key.includes('jordania') || key.includes('jordan')) return '🇯🇴';
-  if (key.includes('croacia') || key.includes('croatia')) return '🇭🇷';
-  return '🌍';
+  const match = Object.entries(COUNTRY_META).find(([, meta]) => meta.aliases.some(alias => normalized(alias) === key));
+  return match ? { code: match[0], ...match[1] } : null;
+}
+function spotCountry(spot) {
+  const meta = countryMeta(spot.country, spot.countryCode);
+  return meta || {
+    code: `other:${normalized(spot.country || 'sin-pais')}`,
+    name: spot.country || 'Sin país',
+    flag: spot.countryFlag || '🌍',
+    aliases: [spot.country || 'Sin país']
+  };
 }
 function deterministicNumber(text, salt = 0) {
   let hash = 2166136261 + salt;
@@ -77,7 +94,7 @@ const state = {
   seenBySpot: readJson(STORAGE_KEY, {}),
   customSpots: readJson(CUSTOM_SPOTS_KEY, []),
   customSpecies: readJson(CUSTOM_SPECIES_KEY, {}),
-  category: 'Todas', query: '', pickingSpot: false, pendingRegion: null
+  category: 'Todas', query: '', countryFilter: 'all', countryQuery: '', pickingSpot: false, pendingRegion: null
 };
 if (!state.seenBySpot || Array.isArray(state.seenBySpot)) state.seenBySpot = {};
 if (!Array.isArray(state.customSpots)) state.customSpots = [];
@@ -104,6 +121,9 @@ const els = {
   spotEyebrow: document.querySelector('#spotEyebrow'), spotDescription: document.querySelector('#spotDescription'),
   catalogArea: document.querySelector('#catalogArea'), addSpot: document.querySelector('#addSpotButton'),
   globalAquarium: document.querySelector('#globalAquariumButton'), mapHint: document.querySelector('#mapHint'),
+  countryFilter: document.querySelector('#countryFilter'), countryFilterLabel: document.querySelector('#countryFilterLabel'),
+  countrySearch: document.querySelector('#countrySearch'), countryOptions: document.querySelector('#countryOptions'),
+  countryEmpty: document.querySelector('#countryEmpty'),
   aquarium: document.querySelector('#aquarium'), aquariumCreatures: document.querySelector('#aquariumCreatures'),
   aquariumCount: document.querySelector('#aquariumCount'), aquariumEmpty: document.querySelector('#aquariumEmpty'),
   companion: document.querySelector('#oceanCompanion'), companionBubble: document.querySelector('#companionBubble'),
@@ -175,9 +195,11 @@ function regionForCoordinates(coordinates) {
 }
 function enrichSpot(rawSpot) {
   const region = state.regions.find(item => item.id === rawSpot.marineRegion) || regionForCoordinates(rawSpot.coordinates);
-  if (!region) return { ...rawSpot };
+  const country = countryMeta(rawSpot.country, rawSpot.countryCode);
+  const spot = country ? { ...rawSpot, countryCode: country.code, countryFlag: country.flag } : { ...rawSpot };
+  if (!region) return spot;
   return {
-    ...rawSpot,
+    ...spot,
     marineRegion: region.id,
     marineRegionName: region.name,
     catalog: rawSpot.catalog || region.catalog,
@@ -538,13 +560,19 @@ function renderFilters() {
 }
 
 function renderSpots() {
-  els.spotSelector.replaceChildren(...state.spots.map(spot => {
+  els.spotSelector.replaceChildren(...visibleSpots().map(spot => {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = `spot-pill${spot.id === state.activeSpot?.id ? ' active' : ''}`;
     button.setAttribute('aria-pressed', String(spot.id === state.activeSpot?.id));
     const icon = document.createElement('span');
-    icon.textContent = spot.emoji || '📍';
+    icon.className = 'spot-pill__icon';
+    const symbol = document.createElement('span');
+    symbol.textContent = spot.emoji || '📍';
+    const flag = document.createElement('span');
+    flag.className = 'spot-pill__flag';
+    flag.textContent = spotCountry(spot).flag;
+    icon.append(symbol, flag);
     const copy = document.createElement('span');
     const name = document.createElement('b');
     name.textContent = spot.name;
@@ -559,18 +587,81 @@ function renderSpots() {
     return button;
   }));
 }
+function countryGroups() {
+  const groups = new Map();
+  state.spots.forEach(spot => {
+    const country = spotCountry(spot);
+    const current = groups.get(country.code) || { ...country, count: 0 };
+    current.count += 1;
+    groups.set(country.code, current);
+  });
+  return [...groups.values()].sort((a, b) => a.name.localeCompare(b.name, 'es'));
+}
+function visibleSpots() {
+  return state.countryFilter === 'all' ? state.spots : state.spots.filter(spot => spotCountry(spot).code === state.countryFilter);
+}
+function renderCountryFilter() {
+  const selected = countryGroups().find(country => country.code === state.countryFilter);
+  els.countryFilterLabel.textContent = selected ? `${selected.flag} ${selected.name} · ${selected.count}` : `🌐 Todos los países · ${state.spots.length}`;
+  const query = normalized(state.countryQuery);
+  const countries = countryGroups().filter(country => !query || [country.name, ...country.aliases].some(alias => normalized(alias).includes(query)));
+  const allButton = document.createElement('button');
+  allButton.type = 'button';
+  allButton.className = `country-option${state.countryFilter === 'all' ? ' active' : ''}`;
+  allButton.setAttribute('role', 'option');
+  allButton.setAttribute('aria-selected', String(state.countryFilter === 'all'));
+  allButton.innerHTML = `<span>🌐</span><b>Todos los países</b><small>${state.spots.length} spots</small>`;
+  allButton.addEventListener('click', () => applyCountryFilter('all'));
+  const buttons = countries.map(country => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = `country-option${state.countryFilter === country.code ? ' active' : ''}`;
+    button.setAttribute('role', 'option');
+    button.setAttribute('aria-selected', String(state.countryFilter === country.code));
+    const flag = document.createElement('span');
+    flag.textContent = country.flag;
+    const name = document.createElement('b');
+    name.textContent = country.name;
+    const count = document.createElement('small');
+    count.textContent = `${country.count} ${country.count === 1 ? 'spot' : 'spots'}`;
+    button.append(flag, name, count);
+    button.addEventListener('click', () => applyCountryFilter(country.code));
+    return button;
+  });
+  els.countryOptions.replaceChildren(allButton, ...buttons);
+  els.countryEmpty.hidden = countries.length > 0 || !query;
+}
+function fitVisibleSpots() {
+  const coordinates = visibleSpots().map(spot => spot.coordinates).filter(value => Array.isArray(value) && value.length === 2);
+  if (!map || !coordinates.length) return;
+  if (coordinates.length === 1) map.flyTo(coordinates[0], 7, { duration: .7 });
+  else map.flyToBounds(L.latLngBounds(coordinates), { padding: [42, 42], maxZoom: 7, duration: .7 });
+}
+function applyCountryFilter(countryCode) {
+  state.countryFilter = countryCode;
+  state.countryQuery = '';
+  els.countrySearch.value = '';
+  els.countryFilter.open = false;
+  if (state.activeSpot && !visibleSpots().some(spot => spot.id === state.activeSpot.id)) showGlobalAquarium();
+  renderCountryFilter();
+  renderSpots();
+  renderMapMarkers();
+  fitVisibleSpots();
+}
 function markerIcon(spot, selected) {
   const wrapper = document.createElement('div');
   wrapper.className = `map-pin${selected ? ' selected' : ''}${spot.custom ? ' custom' : ''}`;
   const symbol = document.createElement('span');
   symbol.textContent = spot.emoji || '📍';
-  wrapper.append(symbol);
+  const flag = document.createElement('small');
+  flag.textContent = spotCountry(spot).flag;
+  wrapper.append(symbol, flag);
   return L.divIcon({ className: 'map-pin-wrap', html: wrapper.outerHTML, iconSize: [42, 50], iconAnchor: [21, 48] });
 }
 function renderMapMarkers() {
   if (!markerLayer) return;
   markerLayer.clearLayers();
-  state.spots.forEach(spot => {
+  visibleSpots().forEach(spot => {
     if (!Array.isArray(spot.coordinates) || spot.coordinates.length !== 2) return;
     const marker = L.marker(spot.coordinates, {
       icon: markerIcon(spot, spot.id === state.activeSpot?.id),
@@ -578,7 +669,7 @@ function renderMapMarkers() {
       alt: `Seleccionar ${spot.name}`
     });
     marker.on('click', () => loadSpot(spot.id));
-    marker.bindTooltip(`${spot.name} · ${spotSpeciesCount(spot)} especies`, { direction: 'top', offset: [0, -38] });
+    marker.bindTooltip(`${spotCountry(spot).flag} ${spot.name} · ${spotSpeciesCount(spot)} especies`, { direction: 'top', offset: [0, -38] });
     marker.addTo(markerLayer);
   });
 }
@@ -666,7 +757,7 @@ function showGlobalAquarium({ moveMap = false } = {}) {
   renderMapMarkers();
   renderAquarium();
   updateCompanion();
-  if (moveMap) map?.flyTo([23, -20], 2, { duration: .7 });
+  if (moveMap) state.countryFilter === 'all' ? map?.flyTo([23, -20], 2, { duration: .7 }) : fitVisibleSpots();
 }
 
 function openSpeciesDialog() {
@@ -744,7 +835,7 @@ async function submitSpot(event) {
   if (!name || !country || !Number.isFinite(lat) || !Number.isFinite(lng)) return;
   const spot = enrichSpot({
     id: uid('custom-spot'), name: name.slice(0, 60), region: els.newSpotRegion.value.trim().slice(0, 60),
-    country: country.slice(0, 60), countryFlag: countryFlag(country), coordinates: [Math.max(-90, Math.min(90, lat)), Math.max(-180, Math.min(180, lng))],
+    country: country.slice(0, 60), countryCode: countryMeta(country)?.code || '', countryFlag: countryFlag(country), coordinates: [Math.max(-90, Math.min(90, lat)), Math.max(-180, Math.min(180, lng))],
     eyebrow: `SPOT PERSONAL · ${country.toUpperCase().slice(0, 40)}`,
     description: state.pendingRegion
       ? `Fauna posible de ${state.pendingRegion.name}, heredada automáticamente para tu spot ${name}.`
@@ -753,10 +844,12 @@ async function submitSpot(event) {
   });
   state.customSpots.push(spot);
   state.spots.push(spot);
+  state.countryFilter = spotCountry(spot).code;
   writeJson(CUSTOM_SPOTS_KEY, state.customSpots);
   els.spotDialog.close();
   els.spotForm.reset();
   state.pendingRegion = null;
+  renderCountryFilter();
   renderSpots();
   renderMapMarkers();
   map?.flyTo(spot.coordinates, 10, { duration: .8 });
@@ -780,6 +873,8 @@ els.closeCompanion.addEventListener('click', () => {
   els.companionBubble.setAttribute('aria-expanded', 'false');
 });
 els.globalAquarium.addEventListener('click', () => showGlobalAquarium({ moveMap: true }));
+els.countrySearch.addEventListener('input', event => { state.countryQuery = event.target.value; renderCountryFilter(); });
+els.countryFilter.addEventListener('toggle', () => { if (els.countryFilter.open) setTimeout(() => els.countrySearch.focus(), 0); });
 els.addSpot.addEventListener('click', toggleSpotPicker);
 els.cancelSpot.addEventListener('click', () => { els.spotDialog.close(); els.spotForm.reset(); state.pendingRegion = null; });
 els.spotForm.addEventListener('submit', submitSpot);
@@ -796,6 +891,7 @@ try {
   writeJson(CUSTOM_SPOTS_KEY, state.customSpots);
   state.spots = [...builtInSpots, ...state.customSpots].filter(spot => Array.isArray(spot.coordinates)).map(enrichSpot);
   initMap();
+  renderCountryFilter();
   renderSpots();
   const savedSpot = localStorage.getItem(ACTIVE_SPOT_KEY);
   if (savedSpot && state.spots.some(spot => spot.id === savedSpot)) await loadSpot(savedSpot, { scroll: false });

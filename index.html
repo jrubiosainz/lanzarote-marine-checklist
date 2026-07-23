@@ -40,7 +40,23 @@
     <section class="location-panel" aria-label="Seleccionar ubicación">
       <div class="location-panel__heading"><div><p class="eyebrow dark">MAPA DE EXPLORACIÓN</p><h2>¿Dónde estás explorando?</h2></div><button id="addSpotButton" class="primary-button compact" type="button">＋ Añadir spot</button></div>
       <div id="spotMap" class="spot-map" aria-label="Mapa mundial de spots"></div>
-      <div class="map-toolbar"><button id="globalAquariumButton" class="map-toolbar__global active" type="button">🌍 Ver todo mi acuario</button><span id="mapHint">Toca un marcador para abrir su fauna · pellizca para hacer zoom</span></div>
+      <div class="map-toolbar">
+        <div class="map-toolbar__actions">
+          <button id="globalAquariumButton" class="map-toolbar__global active" type="button">🌍 Ver todo mi acuario</button>
+          <details id="countryFilter" class="country-filter">
+            <summary><span id="countryFilterLabel">🌐 Todos los países</span><span aria-hidden="true">⌄</span></summary>
+            <div class="country-filter__panel">
+              <label class="country-filter__search">
+                <span aria-hidden="true">⌕</span>
+                <input id="countrySearch" type="search" placeholder="Buscar país: España, Spain…" autocomplete="off" aria-label="Buscar país" />
+              </label>
+              <div id="countryOptions" class="country-filter__options" role="listbox" aria-label="Filtrar spots por país"></div>
+              <p id="countryEmpty" class="country-filter__empty" hidden>No hay países que coincidan.</p>
+            </div>
+          </details>
+        </div>
+        <span id="mapHint">Toca un marcador para abrir su fauna · pellizca para hacer zoom</span>
+      </div>
       <div id="spotSelector" class="spot-selector"></div>
     </section>
 
