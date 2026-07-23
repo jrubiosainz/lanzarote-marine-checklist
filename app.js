@@ -385,6 +385,62 @@ async function aquariumEntries({ all = false } = {}) {
   }));
   return entries.sort((a, b) => a.key.localeCompare(b.key));
 }
+function aquariumProfile(item) {
+  const category = item.category || '';
+  const name = normalized(`${item.commonNameEs || ''} ${item.scientificName || ''}`);
+  const habitat = normalized(item.habitat || '');
+  const text = `${name} ${habitat}`;
+  const has = (...terms) => terms.some(term => text.includes(normalized(term)));
+  let motion = 'swim';
+  let zone = 'mid';
+
+  if (['Cnidarios y otros', 'Esponjas y tunicados', 'Algas y fanerógamas'].includes(category)) {
+    motion = 'sessile';
+    zone = 'floor';
+  } else if (category === 'Equinodermos') {
+    motion = 'minimal';
+    zone = 'floor';
+  } else if (category === 'Crustáceos') {
+    motion = 'crawl';
+    zone = 'floor';
+  } else if (category === 'Gusanos marinos') {
+    motion = 'minimal';
+    zone = 'floor';
+  } else if (category === 'Moluscos' && has('pulpo')) {
+    motion = 'crawl';
+    zone = 'floor';
+  } else if (category === 'Moluscos' && !has('calamar', 'sepia', 'sepiola', 'choco')) {
+    motion = 'minimal';
+    zone = 'floor';
+  } else if (category === 'Medusas') {
+    motion = 'drift';
+    zone = 'high';
+  } else if (category === 'Mamíferos marinos') {
+    zone = 'high';
+  } else if (has('raya', 'chucho', 'angelote', 'torpedo', 'gobio', 'blenio', 'caballito', 'morena', 'congrio', 'rascacio', 'escorpora', 'pez lagarto')) {
+    zone = 'low';
+  } else if (has('aguas abiertas', 'pelagico', 'pelágico', 'superficie', 'cardumen', 'banco sobre')) {
+    zone = 'high';
+  } else if (has('fondos arenosos', 'fondo arenoso', 'pegado al fondo')) {
+    zone = 'low';
+  }
+
+  const rarityText = normalized(item.rarity || item.frequency || item.abundance || '');
+  let rarity = 'common';
+  if (['rare', 'raro', 'muy raro', 'scarce', 'escaso'].some(value => rarityText.includes(value))
+    || has('tiburon ballena', 'tiburón ballena', 'manta oceanica', 'manta oceánica', 'visitante pelagico', 'visitante pelágico', 'estacional', 'llegada variable')) {
+    rarity = 'rare';
+  } else if (['uncommon', 'poco comun', 'poco común', 'ocasional'].some(value => rarityText.includes(normalized(value)))
+    || has('delfin', 'delfín', 'tiburon', 'tiburón', 'raya', 'tortuga', 'pulpo', 'sepia', 'calamar', 'mas visible de noche', 'más visible de noche')) {
+    rarity = 'uncommon';
+  }
+
+  const explicit = item.aquarium || {};
+  if (['sessile', 'minimal', 'crawl', 'drift', 'swim'].includes(explicit.motion)) motion = explicit.motion;
+  if (['floor', 'low', 'mid', 'high'].includes(explicit.zone)) zone = explicit.zone;
+  if (['common', 'uncommon', 'rare'].includes(explicit.rarity)) rarity = explicit.rarity;
+  return { motion, zone, rarity };
+}
 async function renderAquarium() {
   const token = ++aquariumRenderToken;
   const entries = await aquariumEntries();
@@ -403,15 +459,25 @@ async function renderAquarium() {
   const creatures = await Promise.all(entries.map(async ({ item, key }, index) => {
     const creature = document.createElement('figure');
     const hash = deterministicNumber(key);
-    creature.className = `aquarium-creature${['Crustáceos', 'Equinodermos', 'Cnidarios y otros'].includes(item.category) ? ' benthic' : ''}`;
+    const profile = aquariumProfile(item);
+    creature.className = `aquarium-creature motion-${profile.motion} zone-${profile.zone} rarity-${profile.rarity}`;
+    if (profile.motion === 'crawl') creature.classList.add('benthic');
     creature.title = item.commonNameEs;
     creature.setAttribute('aria-label', item.commonNameEs);
-    creature.style.setProperty('--lane', `${8 + (hash % 68)}%`);
-    creature.style.setProperty('--duration', `${13 + (hash % 17)}s`);
+    creature.dataset.motion = profile.motion;
+    creature.dataset.zone = profile.zone;
+    creature.dataset.rarity = profile.rarity;
+    const lane = profile.zone === 'high' ? 7 + (hash % 20) : profile.zone === 'low' ? 62 + (hash % 14) : 30 + (hash % 28);
+    const baseDuration = 13 + (hash % 17);
+    const rarityMultiplier = profile.rarity === 'rare' ? 2.5 : profile.rarity === 'uncommon' ? 1.45 : 1;
+    creature.style.setProperty('--lane', `${lane}%`);
+    creature.style.setProperty('--anchor', `${3 + (hash % 88)}%`);
+    creature.style.setProperty('--bottom', `${2 + (hash % 10)}px`);
+    creature.style.setProperty('--duration', `${(baseDuration * rarityMultiplier).toFixed(1)}s`);
     creature.style.setProperty('--delay', `${-(hash % 19)}s`);
     creature.style.setProperty('--size', `${50 + (hash % 45)}px`);
-    creature.style.setProperty('--bob', `${2 + (hash % 8)}px`);
-    if ((hash + index) % 2) creature.classList.add('reverse');
+    creature.style.setProperty('--bob', `${profile.motion === 'drift' ? 8 + (hash % 8) : 2 + (hash % 8)}px`);
+    if (!['sessile', 'minimal'].includes(profile.motion) && (hash + index) % 2) creature.classList.add('reverse');
     const source = await resolvedImage(item);
     if (source) {
       const image = document.createElement('img');
