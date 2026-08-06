@@ -10,7 +10,10 @@
     "description": "Arrecifes volcánicos, sebadales y aguas cálidas con fauna macaronésica.",
     "catalog": "data/lanzarote.json",
     "speciesCount": 54,
-    "coordinates": [28.963, -13.547],
+    "coordinates": [
+      28.963,
+      -13.547
+    ],
     "emoji": "🌋",
     "accent": "#67e2bd"
   },
@@ -25,7 +28,10 @@
     "description": "Roquedos, bosques de algas y pozas intermareales del mar Cantábrico.",
     "catalog": "data/castro-urdiales.json",
     "speciesCount": 60,
-    "coordinates": [43.3846, -3.2167],
+    "coordinates": [
+      43.3846,
+      -3.2167
+    ],
     "emoji": "🌊",
     "accent": "#78d9ff"
   },
@@ -40,7 +46,10 @@
     "description": "Arrecifes coralinos, praderas marinas y aguas turquesas llenas de peces tropicales.",
     "catalog": "data/cancun.json",
     "speciesCount": 36,
-    "coordinates": [21.1619, -86.8515],
+    "coordinates": [
+      21.1619,
+      -86.8515
+    ],
     "emoji": "🪸",
     "accent": "#32d6c4"
   },
@@ -54,8 +63,11 @@
     "eyebrow": "CARIBE · GOLFO DE MÉXICO",
     "description": "Bajos arenosos, manglares y aguas ricas en plancton donde nadan grandes viajeros marinos.",
     "catalog": "data/holbox.json",
-    "speciesCount": 36,
-    "coordinates": [21.523, -87.379],
+    "speciesCount": 37,
+    "coordinates": [
+      21.523,
+      -87.379
+    ],
     "emoji": "🐋",
     "accent": "#45c6dc"
   },
@@ -69,7 +81,10 @@
     "marineRegion": "gulf-of-aqaba",
     "eyebrow": "GOLFO DE AQABA · MAR ROJO",
     "description": "Arrecife coralino y praderas marinas; el catálogo muestra fauna posible en la región.",
-    "coordinates": [29.43056, 34.97194],
+    "coordinates": [
+      29.43056,
+      34.97194
+    ],
     "emoji": "🐠",
     "accent": "#f3a35b"
   },
@@ -83,7 +98,10 @@
     "marineRegion": "adriatic-croatia",
     "eyebrow": "BRIJUNI · ADRIÁTICO NORTE",
     "description": "Bahía somera de roca y fondos blandos dentro del Parque Nacional de Brijuni.",
-    "coordinates": [44.9112, 13.77538],
+    "coordinates": [
+      44.9112,
+      13.77538
+    ],
     "emoji": "🏛️",
     "accent": "#56b6d6"
   },
@@ -97,7 +115,10 @@
     "marineRegion": "adriatic-croatia",
     "eyebrow": "KAMENJAK · ADRIÁTICO NORTE",
     "description": "Costa rocosa con grietas y pequeñas cuevas en el extremo sur de Istria.",
-    "coordinates": [44.768, 13.91505],
+    "coordinates": [
+      44.768,
+      13.91505
+    ],
     "emoji": "🪨",
     "accent": "#57c3b6"
   },
@@ -111,7 +132,10 @@
     "marineRegion": "adriatic-croatia",
     "eyebrow": "KORNATI · ADRIÁTICO CENTRAL",
     "description": "Roca, grava y agua abierta insular en el Parque Nacional de Kornati.",
-    "coordinates": [43.8242, 15.255],
+    "coordinates": [
+      43.8242,
+      15.255
+    ],
     "emoji": "🏝️",
     "accent": "#4ec6c8"
   },
@@ -125,7 +149,10 @@
     "marineRegion": "adriatic-croatia",
     "eyebrow": "TROGIR · ADRIÁTICO CENTRAL",
     "description": "Laguna somera de arena, roca y praderas marinas de aguas transparentes.",
-    "coordinates": [43.4368, 16.1775],
+    "coordinates": [
+      43.4368,
+      16.1775
+    ],
     "emoji": "🩵",
     "accent": "#4ecfe2"
   },
@@ -139,7 +166,10 @@
     "marineRegion": "adriatic-croatia",
     "eyebrow": "HVAR · ADRIÁTICO CENTRAL",
     "description": "Bahía protegida con roca, arena y pradera frente a la isla de Hvar.",
-    "coordinates": [43.15724, 16.3894],
+    "coordinates": [
+      43.15724,
+      16.3894
+    ],
     "emoji": "⛵",
     "accent": "#66bdca"
   },
@@ -153,7 +183,10 @@
     "marineRegion": "adriatic-croatia",
     "eyebrow": "VIS · ADRIÁTICO CENTRAL",
     "description": "Cala de cantos entre paredes y extraplomos rocosos.",
-    "coordinates": [43.02143, 16.17163],
+    "coordinates": [
+      43.02143,
+      16.17163
+    ],
     "emoji": "🧭",
     "accent": "#5bb6cc"
   },
@@ -167,7 +200,10 @@
     "marineRegion": "adriatic-croatia",
     "eyebrow": "MLJET · ADRIÁTICO SUR",
     "description": "Cueva marina, roca sombreada y conexión directa con el mar abierto.",
-    "coordinates": [42.72945, 17.54386],
+    "coordinates": [
+      42.72945,
+      17.54386
+    ],
     "emoji": "🕳️",
     "accent": "#5b9bc4"
   }
