@@ -1,3 +1,5 @@
+import { t, category as categoryLabel, applyStatic, mountSwitcher } from './i18n.js';
+
 const STORAGE_KEY = 'snorkel-checklist-seen-v2';
 const ACTIVE_SPOT_KEY = 'snorkel-checklist-active-spot';
 const CUSTOM_SPOTS_KEY = 'snorkel-checklist-custom-spots-v1';
@@ -454,7 +456,7 @@ async function renderAquarium() {
     els.bar.style.width = `${pct}%`;
   }
   els.aquarium.style.setProperty('--aquarium-height', `${Math.min(390, 172 + entries.length * 5)}px`);
-  els.aquariumCount.textContent = `${entries.length} ${entries.length === 1 ? 'especie' : 'especies'}`;
+  els.aquariumCount.textContent = `${entries.length} ${t('progress.species')}`;
   els.aquariumEmpty.hidden = entries.length > 0;
   const creatures = await Promise.all(entries.map(async ({ item, key }, index) => {
     const creature = document.createElement('figure');
@@ -530,22 +532,49 @@ function celebrate(card, isSeen, name) {
   setTimeout(() => toast.classList.remove('show'), 1900);
   setTimeout(() => toast.remove(), 2300);
 }
+function imageCandidates(item) {
+  return [item.image, safeUrl(item.imageUrl)].filter(Boolean);
+}
 function setCardImage(card, image, item) {
-  resolvedImage(item).then(source => {
-    if (!source) throw new Error('Sin imagen');
-    image.src = source;
-  }).catch(() => {
+  const wrap = card.querySelector('.photo-wrap');
+  const showFallback = () => {
     image.removeAttribute('src');
-    card.querySelector('.photo-wrap').classList.add('image-fallback');
-    card.querySelector('.photo-wrap').dataset.icon = CATEGORY_ICONS[item.category] || '🌊';
-  });
+    wrap.classList.add('image-fallback');
+    wrap.dataset.icon = CATEGORY_ICONS[item.category] || '🌊';
+  };
+  const clearFallback = () => wrap.classList.remove('image-fallback');
   image.alt = `${item.commonNameEs}${item.scientificName ? ` (${item.scientificName})` : ''}`;
-  image.addEventListener('load', () => card.classList.add('image-ready'));
-  image.addEventListener('error', () => {
-    image.removeAttribute('src');
-    card.querySelector('.photo-wrap').classList.add('image-fallback');
-    card.querySelector('.photo-wrap').dataset.icon = CATEGORY_ICONS[item.category] || '🌊';
-  });
+  image.addEventListener('load', () => { clearFallback(); card.classList.add('image-ready'); });
+
+  resolvedImage(item).then(source => {
+    if (item.imageKey) {
+      if (!source) throw new Error('Sin imagen');
+      image.addEventListener('error', showFallback, { once: true });
+      image.src = source;
+      return;
+    }
+    const sources = imageCandidates(item);
+    if (!sources.length) throw new Error('Sin imagen');
+    let index = 0;
+    let retried = false;
+    image.addEventListener('error', () => {
+      // Un fallo de red no debe quemar la tarjeta para siempre: probamos el
+      // siguiente candidato y, si se agotan, reintentamos una vez con cache-bust.
+      if (index + 1 < sources.length) {
+        index += 1;
+        image.src = sources[index];
+        return;
+      }
+      if (!retried) {
+        retried = true;
+        index = 0;
+        setTimeout(() => { image.src = `${sources[0]}${sources[0].includes('?') ? '&' : '?'}r=${Date.now()}`; }, 1200);
+        return;
+      }
+      showFallback();
+    });
+    image.src = sources[0];
+  }).catch(showFallback);
 }
 function createCard(item, index) {
   const card = els.template.content.firstElementChild.cloneNode(true);
@@ -559,7 +588,7 @@ function createCard(item, index) {
   card.querySelector('h3').textContent = item.commonNameEs;
   card.querySelector('.latin').textContent = item.scientificName || 'Especie añadida por ti';
   card.querySelector('.habitat').textContent = item.habitat || 'Hábitat por descubrir';
-  card.querySelector('.category-badge').textContent = `${CATEGORY_ICONS[item.category] || '◉'} ${item.category}`;
+  card.querySelector('.category-badge').textContent = `${CATEGORY_ICONS[item.category] || '◉'} ${categoryLabel(item.category)}`;
   const presence = card.querySelector('.presence-badge');
   if (item.presence === 'regional-probable') {
     presence.hidden = false;
@@ -605,7 +634,9 @@ function render() {
   const items = filteredSpecies();
   els.grid.replaceChildren(...items.map(createCard), createAddSpeciesCard(items.length));
   els.results.textContent = `${items.length} ${items.length === 1 ? 'resultado' : 'resultados'} + añadir`;
-  els.title.textContent = state.category === 'Todas' ? `Fauna de ${state.activeSpot.name}` : state.category;
+  els.title.textContent = state.category === 'Todas'
+    ? (state.activeSpot ? `${state.activeSpot.name}` : t('catalog.all'))
+    : categoryLabel(state.category);
   els.empty.hidden = items.length > 0;
 }
 function renderFilters() {
@@ -614,7 +645,7 @@ function renderFilters() {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = `filter${category === state.category ? ' active' : ''}`;
-    button.textContent = category === 'Todas' ? 'Todas' : `${CATEGORY_ICONS[category] || '◉'} ${category}`;
+    button.textContent = category === 'Todas' ? categoryLabel('Todas') : `${CATEGORY_ICONS[category] || '◉'} ${categoryLabel(category)}`;
     button.setAttribute('aria-pressed', String(category === state.category));
     button.addEventListener('click', () => {
       state.category = category;
@@ -886,10 +917,10 @@ async function submitSpecies(event) {
 function toggleSpotPicker() {
   state.pickingSpot = !state.pickingSpot;
   els.addSpot.classList.toggle('active', state.pickingSpot);
-  els.addSpot.textContent = state.pickingSpot ? '× Cancelar' : '＋ Añadir spot';
+  els.addSpot.textContent = state.pickingSpot ? '× Cancelar' : t('map.addSpot');
   els.mapHint.textContent = state.pickingSpot
     ? 'Ahora toca en el mapa el punto exacto del nuevo spot'
-    : 'Toca un marcador para abrir su fauna · pellizca para hacer zoom';
+    : t('map.hint');
   document.querySelector('#spotMap').classList.toggle('picking', state.pickingSpot);
 }
 async function submitSpot(event) {
@@ -921,6 +952,16 @@ async function submitSpot(event) {
   map?.flyTo(spot.coordinates, 10, { duration: .8 });
   await loadSpot(spot.id);
 }
+
+mountSwitcher(document.querySelector('#langSwitcher'));
+applyStatic();
+document.addEventListener('langchange', () => {
+  applyStatic();
+  renderFilters();
+  renderSpots?.();
+  updateProgress();
+  render();
+});
 
 els.search.addEventListener('input', event => { state.query = event.target.value; render(); });
 els.reset.addEventListener('click', () => state.activeSpot && els.resetDialog.showModal());

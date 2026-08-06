@@ -16,46 +16,49 @@
     <div class="hero__glow"></div>
     <nav class="topbar">
       <div class="brand"><span class="brand__mark">◉</span><span>Snorkel Checklist</span></div>
-      <button id="resetButton" class="ghost-button" type="button" aria-label="Borrar avistamientos">Reiniciar</button>
+      <div class="topbar__actions">
+        <div id="langSwitcher" class="lang-switcher-host"></div>
+        <button id="resetButton" class="ghost-button" type="button" data-i18n="app.reset" data-i18n-aria="app.resetAria" aria-label="Borrar avistamientos">Reiniciar</button>
+      </div>
     </nav>
     <div class="hero__content">
       <p id="spotEyebrow" class="eyebrow">AGUAS VOLCÁNICAS · ATLÁNTICO</p>
-      <h1>Tu fauna marina en<br><em id="spotName">todo el mundo</em></h1>
+      <h1><span data-i18n="hero.title">Tu fauna marina en</span><br><em id="spotName">todo el mundo</em></h1>
       <p id="spotDescription" class="intro">Tu acuario reúne todas las especies que has encontrado. Elige un spot para explorar su fauna.</p>
       <section id="aquarium" class="aquarium" aria-label="Tu acuario digital" aria-live="polite">
         <div class="aquarium__light"></div>
         <div id="aquariumCreatures" class="aquarium__creatures"></div>
         <div class="aquarium__floor"><i></i><i></i><i></i><i></i><i></i></div>
-        <div class="aquarium__label"><span>ACUARIO DIGITAL</span><strong id="aquariumCount">0 especies</strong></div>
-        <div id="aquariumEmpty" class="aquarium__empty"><span>◌</span><b>Tu océano empieza aquí</b><small>Elige un spot y marca tu primer avistamiento</small></div>
+        <div class="aquarium__label"><span data-i18n="aquarium.label">ACUARIO DIGITAL</span><strong id="aquariumCount">0 especies</strong></div>
+        <div id="aquariumEmpty" class="aquarium__empty"><span>◌</span><b data-i18n="aquarium.emptyTitle">Tu océano empieza aquí</b><small data-i18n="aquarium.emptyBody">Elige un spot y marca tu primer avistamiento</small></div>
       </section>
     </div>
     <div class="progress-card" aria-live="polite">
-      <div class="progress-card__numbers"><strong id="seenCount">0</strong><span>de <b id="totalCount">0</b> especies vistas</span><span id="percentage">0%</span></div>
+      <div class="progress-card__numbers"><strong id="seenCount">0</strong><span><span data-i18n="progress.of">de</span> <b id="totalCount">0</b> <span data-i18n="progress.species">especies vistas</span></span><span id="percentage">0%</span></div>
       <div class="progress"><span id="progressBar"></span></div>
     </div>
   </header>
 
   <main>
     <section class="location-panel" aria-label="Seleccionar ubicación">
-      <div class="location-panel__heading"><div><p class="eyebrow dark">MAPA DE EXPLORACIÓN</p><h2>¿Dónde estás explorando?</h2></div><button id="addSpotButton" class="primary-button compact" type="button">＋ Añadir spot</button></div>
+      <div class="location-panel__heading"><div><p class="eyebrow dark" data-i18n="map.eyebrow">MAPA DE EXPLORACIÓN</p><h2 data-i18n="map.title">¿Dónde estás explorando?</h2></div><button id="addSpotButton" class="primary-button compact" type="button" data-i18n="map.addSpot">＋ Añadir spot</button></div>
       <div id="spotMap" class="spot-map" aria-label="Mapa mundial de spots"></div>
       <div class="map-toolbar">
         <div class="map-toolbar__actions">
-          <button id="globalAquariumButton" class="map-toolbar__global active" type="button">🌍 Ver todo mi acuario</button>
+          <button id="globalAquariumButton" class="map-toolbar__global active" type="button" data-i18n="map.global">🌍 Ver todo mi acuario</button>
           <details id="countryFilter" class="country-filter">
-            <summary><span id="countryFilterLabel">🌐 Todos los países</span><span aria-hidden="true">⌄</span></summary>
+            <summary><span id="countryFilterLabel" data-i18n="map.allCountries">🌐 Todos los países</span><span aria-hidden="true">⌄</span></summary>
             <div class="country-filter__panel">
               <label class="country-filter__search">
                 <span aria-hidden="true">⌕</span>
-                <input id="countrySearch" type="search" placeholder="Buscar país: España, Spain…" autocomplete="off" aria-label="Buscar país" />
+                <input id="countrySearch" type="search" placeholder="Buscar país: España, Spain…" data-i18n-placeholder="map.searchCountry" autocomplete="off" aria-label="Buscar país" />
               </label>
               <div id="countryOptions" class="country-filter__options" role="listbox" aria-label="Filtrar spots por país"></div>
-              <p id="countryEmpty" class="country-filter__empty" hidden>No hay países que coincidan.</p>
+              <p id="countryEmpty" class="country-filter__empty" data-i18n="map.noCountries" hidden>No hay países que coincidan.</p>
             </div>
           </details>
         </div>
-        <span id="mapHint">Toca un marcador para abrir su fauna · pellizca para hacer zoom</span>
+        <span id="mapHint" data-i18n="map.hint">Toca un marcador para abrir su fauna · pellizca para hacer zoom</span>
       </div>
       <div id="spotSelector" class="spot-selector"></div>
     </section>
@@ -64,23 +67,23 @@
     <section class="controls" aria-label="Filtros">
       <label class="search">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.35-4.35m2.35-5.65a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z"/></svg>
-        <input id="searchInput" type="search" placeholder="Buscar especie…" autocomplete="off" />
+        <input id="searchInput" type="search" placeholder="Buscar especie…" data-i18n-placeholder="catalog.search" autocomplete="off" />
       </label>
       <div id="filters" class="filters" role="group" aria-label="Categorías"></div>
     </section>
 
     <section class="catalog-heading">
-      <div><p class="eyebrow dark">CATÁLOGO VISUAL</p><h2 id="catalogTitle">Todas las especies</h2></div>
+      <div><p class="eyebrow dark" data-i18n="catalog.eyebrow">CATÁLOGO VISUAL</p><h2 id="catalogTitle">Todas las especies</h2></div>
       <div class="catalog-meta"><span id="catalogScope" class="catalog-scope" hidden></span><span id="resultCount" class="result-count"></span></div>
     </section>
     <section id="speciesGrid" class="species-grid" aria-label="Catálogo de especies"></section>
-    <div id="emptyState" class="empty" hidden><span>🐚</span><h3>No encontramos esa especie</h3><p>Prueba con otro nombre o categoría.</p></div>
+    <div id="emptyState" class="empty" hidden><span>🐚</span><h3 data-i18n="catalog.emptyTitle">No encontramos esa especie</h3><p data-i18n="catalog.emptyBody">Prueba con otro nombre o categoría.</p></div>
     </section>
   </main>
 
   <footer>
-    <p>Guía orientativa de especies observables en cada spot. El catálogo se puede ampliar con nuevas ubicaciones.</p>
-    <p>Fotografías enlazadas a su ficha de Wikipedia/Wikimedia para consultar atribución y licencia.</p>
+    <p data-i18n="footer.one">Guía orientativa de especies observables en cada spot. El catálogo se puede ampliar con nuevas ubicaciones.</p>
+    <p data-i18n="footer.two">Fotografías enlazadas a su ficha de Wikipedia/Wikimedia para consultar atribución y licencia.</p>
   </footer>
 
   <aside id="oceanCompanion" class="ocean-companion" aria-live="polite">
@@ -152,7 +155,7 @@
     <article class="species-card">
       <button class="species-card__toggle" type="button">
         <div class="photo-wrap"><img class="species-card__image" loading="lazy" decoding="async" alt="" /><span class="seen-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span><span class="presence-badge" hidden></span><span class="category-badge"></span></div>
-        <div class="species-card__body"><h3></h3><p class="latin"></p><p class="habitat"></p><span class="mark-label"><i></i><b>Marcar como vista</b></span></div>
+        <div class="species-card__body"><h3></h3><p class="latin"></p><p class="habitat"></p><span class="mark-label"><i></i><b data-i18n="card.mark">Marcar como vista</b></span></div>
       </button>
       <a class="species-card__info" target="_blank" rel="noopener noreferrer" aria-label="Ver ficha y fuente de la imagen">i</a>
     </article>
