@@ -1010,4 +1010,22 @@ try {
   console.error(error);
 }
 
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(registration => {
+    registration.update().catch(() => {});
+    // Si entra un service worker nuevo, recargamos una sola vez para que la pestaña
+    // deje de servir la version anterior de index.html/app.js.
+    let reloading = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (reloading) return;
+      reloading = true;
+      location.reload();
+    });
+  }).catch(() => {});
+  // Limpieza de registros huerfanos del nombre antiguo del repo.
+  navigator.serviceWorker.getRegistrations?.().then(list => {
+    list.forEach(registration => {
+      if (!registration.scope.includes('/snorkel-checklist/')) registration.unregister().catch(() => {});
+    });
+  }).catch(() => {});
+}
