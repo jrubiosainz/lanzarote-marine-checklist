@@ -79,3 +79,30 @@
 .lang-switcher__panel button.active{background:#e4f7f1;color:#07756d}
 @keyframes lang-in{from{opacity:0;transform:translateY(-6px) scale(.97)}to{opacity:1;transform:none}}
 @media(max-width:420px){.lang-switcher>summary{height:32px;padding:0 9px}.lang-switcher__panel{min-width:160px}}
+
+/* --- Easter egg: Bonus Animal Misterioso (animal terrestre por spot) --- */
+.bonus-card{border:2px dashed #c9a86a;background:linear-gradient(150deg,#fff8ec,#f6ecd8);perspective:1100px}
+.bonus-card.unlocked{border-style:solid;border-color:#d8b56d;background:#fff}
+.bonus-card.unlocked.seen{border-color:var(--green);box-shadow:0 8px 24px rgba(24,165,111,.15)}
+.bonus-card__flip{position:relative;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.3,.8,.3,1)}
+.bonus-card.unlocked .bonus-card__flip{transform:rotateY(180deg)}
+.bonus-card__face{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.bonus-card__back{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:9px;min-height:285px;padding:18px;text-align:center}
+.bonus-card__front{position:absolute;inset:0;transform:rotateY(180deg)}
+.bonus-card.unlocked .bonus-card__back{visibility:hidden}
+.bonus-card:not(.unlocked) .bonus-card__front{visibility:hidden;pointer-events:none}
+.bonus-card__mark{display:grid;place-items:center;width:64px;height:64px;border:2px solid #d4b476;border-radius:50%;background:#fffdf7;box-shadow:0 8px 22px rgba(150,110,30,.13);color:#b8883a;font-size:2rem;font-weight:700;animation:bonus-pulse 2.6s ease-in-out infinite}
+.bonus-card__back b{color:#8a6522;font-size:.92rem;letter-spacing:-.01em}
+.bonus-card__back small{max-width:180px;color:#9c8256;font-size:.62rem;line-height:1.4}
+.bonus-card__photo{display:grid;place-items:center;background:linear-gradient(145deg,#f7ecd6,#e6d3ac)}
+.bonus-card__emoji{font-size:4.6rem;line-height:1;filter:drop-shadow(0 8px 16px rgba(120,80,20,.25));font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.bonus-card__badge{background:rgba(120,80,20,.8)}
+.bonus-card .species-card__toggle{height:100%}
+.bonus-card.revealing{animation:bonus-shine 1.5s ease-out}
+.bonus-toast{border-color:rgba(255,214,130,.5);background:rgba(58,38,6,.95)}
+.bonus-toast>span{background:#e0b055;font-size:1.15rem}
+.bonus-toast small{color:#ffd98d}
+@keyframes bonus-pulse{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.08);opacity:1}}
+@keyframes bonus-shine{0%{box-shadow:0 0 0 0 rgba(224,176,85,.55)}60%{box-shadow:0 0 0 18px rgba(224,176,85,0)}100%{box-shadow:0 0 0 0 rgba(224,176,85,0)}}
+@media(max-width:619px){.bonus-card__back{min-height:230px}.bonus-card__emoji{font-size:3.6rem}}
+@media(prefers-reduced-motion:reduce){.bonus-card__flip{transition:none}.bonus-card__mark{animation:none}}

@@ -30,6 +30,73 @@ const BADGE_GROUPS = [
   { name: 'Diversidad', icon: '◉', metric: 'categories', badges: [[3, 'Mirada curiosa'], [5, 'Ecosistemas'], [8, 'Biodiversidad'], [12, 'Árbol de la vida']] },
   { name: 'Países', icon: '🌍', metric: 'countries', badges: [[2, 'Dos orillas'], [4, 'Pasaporte azul'], [6, 'Sin fronteras']] }
 ];
+// --- Easter egg: animal terrestre/volador secreto por spot ---
+// Se desbloquea al marcar 7 especies marinas del spot. La tarjeta vive
+// oculta ("Bonus Animal Misterioso") y hace un flip al desbloquearse.
+const BONUS_UNLOCK_AT = 7;
+const BONUS_ANIMALS = {
+  'lanzarote': {
+    name: 'Halcón de Eleonora', scientificName: 'Falco eleonorae', emoji: '🦅',
+    habitat: 'Acantilados costeros del norte; caza al vuelo sobre el mar',
+    hint: 'Algo con plumas vigila los riscos volcánicos…'
+  },
+  'castro-urdiales': {
+    name: 'Rebeco cantábrico', scientificName: 'Rupicapra pyrenaica parva', emoji: '🐐',
+    habitat: 'Roquedos y praderas de montaña del Cantábrico',
+    hint: 'Algo trepa por las rocas, muy por encima de la marea…'
+  },
+  'cancun': {
+    name: 'Coatí de nariz blanca', scientificName: 'Nasua narica', emoji: '🦝',
+    habitat: 'Selva baja y manglares del Caribe mexicano',
+    hint: 'Algo curiosea entre los manglares…'
+  },
+  'holbox': {
+    name: 'Mapache boquinegro', scientificName: 'Procyon lotor', emoji: '🦝',
+    habitat: 'Manglares y dunas de la isla; sale a rebuscar al atardecer',
+    hint: 'Algo con antifaz merodea por la arena al anochecer…'
+  },
+  'aqaba-coral-beach': {
+    name: 'Íbice de Nubia', scientificName: 'Capra nubiana', emoji: '🐏',
+    habitat: 'Cañones y laderas áridas sobre el golfo de Aqaba',
+    hint: 'Algo con cuernos curvos observa desde el desierto…'
+  },
+  'brijuni-verige': {
+    name: 'Búho real', scientificName: 'Bubo bubo', emoji: '🦉',
+    habitat: 'Pinares y ruinas romanas del archipiélago de Brijuni',
+    hint: 'Algo ulula entre las ruinas cuando cae el sol…'
+  },
+  'kamenjak-kolombarica': {
+    name: 'Chacal dorado', scientificName: 'Canis aureus', emoji: '🐺',
+    habitat: 'Matorral mediterráneo y prados costeros de Istria',
+    hint: 'Algo aúlla en el matorral al caer la noche…'
+  },
+  'kornati-lojena': {
+    name: 'Halcón peregrino', scientificName: 'Falco peregrinus', emoji: '🦅',
+    habitat: 'Acantilados verticales de las islas Kornati',
+    hint: 'Algo se lanza en picado desde los acantilados…'
+  },
+  'krknjasi-blue-lagoon': {
+    name: 'Tortuga mora', scientificName: 'Testudo hermanni', emoji: '🐢',
+    habitat: 'Matorral seco y pinares de la isla de Drvenik',
+    hint: 'Algo camina despacio, muy despacio, entre los pinos…'
+  },
+  'pakleni-vinogradisce': {
+    name: 'Lagarto perlado dálmata', scientificName: 'Lacerta trilineata', emoji: '🦎',
+    habitat: 'Muros de piedra seca y viñedos de las islas Pakleni',
+    hint: 'Algo verde se escurre entre los muros del viñedo…'
+  },
+  'vis-stiniva': {
+    name: 'Buitre leonado', scientificName: 'Gyps fulvus', emoji: '🦅',
+    habitat: 'Cornisas calizas del Adriático; planea en térmicas',
+    hint: 'Algo enorme planea en círculos sobre la cala…'
+  },
+  'mljet-odysseus-cave': {
+    name: 'Mangosta india gris', scientificName: 'Urva edwardsii', emoji: '🦡',
+    habitat: 'Bosques de pino carrasco de Mljet; introducida en 1910',
+    hint: 'Algo rápido cruza el sendero del bosque…'
+  }
+};
+
 const COUNTRY_META = {
   ES: { name: 'España', flag: '🇪🇸', aliases: ['España', 'Espana', 'Spain'] },
   MX: { name: 'México', flag: '🇲🇽', aliases: ['México', 'Mexico'] },
@@ -272,6 +339,7 @@ function updateProgress() {
   els.total.textContent = state.species.length;
   els.percentage.textContent = `${pct}%`;
   els.bar.style.width = `${pct}%`;
+  refreshBonusCard();
   updateCompanion();
   renderAquarium();
 }
@@ -618,6 +686,134 @@ function createCard(item, index) {
   });
   return card;
 }
+function bonusAnimalFor(spot) {
+  return spot ? BONUS_ANIMALS[spot.id] || null : null;
+}
+function bonusId(spot) {
+  return `bonus-${spot.id}`;
+}
+function marineSeenCount() {
+  const seen = seenSet();
+  return state.species.filter(item => seen.has(item.id)).length;
+}
+function createBonusCard(index) {
+  const spot = state.activeSpot;
+  const animal = bonusAnimalFor(spot);
+  if (!animal) return null;
+  const id = bonusId(spot);
+  const seen = seenSet();
+  const isSeen = seen.has(id);
+  const unlocked = isSeen || marineSeenCount() >= BONUS_UNLOCK_AT;
+
+  const card = document.createElement('article');
+  card.className = 'species-card bonus-card';
+  card.dataset.bonus = spot.id;
+  card.style.setProperty('--delay', `${Math.min(index * 30, 360)}ms`);
+  card.classList.toggle('unlocked', unlocked);
+  card.classList.toggle('seen', isSeen);
+
+  const flip = document.createElement('div');
+  flip.className = 'bonus-card__flip';
+
+  // Cara oculta
+  const back = document.createElement('div');
+  back.className = 'bonus-card__face bonus-card__back';
+  const qm = document.createElement('span');
+  qm.className = 'bonus-card__mark';
+  qm.textContent = '?';
+  const backTitle = document.createElement('b');
+  backTitle.textContent = 'Bonus Animal Misterioso';
+  const backHint = document.createElement('small');
+  const remaining = Math.max(0, BONUS_UNLOCK_AT - marineSeenCount());
+  backHint.textContent = remaining
+    ? `Marca ${remaining} ${remaining === 1 ? 'especie más' : 'especies más'} para revelarlo`
+    : animal.hint;
+  back.append(qm, backTitle, backHint);
+
+  // Cara revelada
+  const front = document.createElement('div');
+  front.className = 'bonus-card__face bonus-card__front';
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.className = 'species-card__toggle';
+  const wrap = document.createElement('div');
+  wrap.className = 'photo-wrap bonus-card__photo';
+  const glyph = document.createElement('span');
+  glyph.className = 'bonus-card__emoji';
+  glyph.textContent = animal.emoji;
+  const tick = document.createElement('span');
+  tick.className = 'seen-tick';
+  tick.setAttribute('aria-hidden', 'true');
+  tick.innerHTML = '<svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg>';
+  const badge = document.createElement('span');
+  badge.className = 'category-badge bonus-card__badge';
+  badge.textContent = '✦ BONUS TERRESTRE';
+  wrap.append(glyph, tick, badge);
+  const body = document.createElement('div');
+  body.className = 'species-card__body';
+  const h3 = document.createElement('h3');
+  h3.textContent = animal.name;
+  const latin = document.createElement('p');
+  latin.className = 'latin';
+  latin.textContent = animal.scientificName;
+  const habitat = document.createElement('p');
+  habitat.className = 'habitat';
+  habitat.textContent = animal.habitat;
+  const mark = document.createElement('span');
+  mark.className = 'mark-label';
+  mark.innerHTML = '<i></i><b>Marcar como visto</b>';
+  body.append(h3, latin, habitat, mark);
+  toggle.append(wrap, body);
+  front.append(toggle);
+
+  flip.append(back, front);
+  card.append(flip);
+
+  toggle.setAttribute('aria-pressed', String(isSeen));
+  toggle.setAttribute('aria-label', `${isSeen ? 'Quitar' : 'Marcar'} ${animal.name} como visto`);
+  toggle.addEventListener('click', () => {
+    if (!card.classList.contains('unlocked')) return;
+    const current = seenSet();
+    const willBeSeen = !current.has(id);
+    willBeSeen ? current.add(id) : current.delete(id);
+    saveSeen(current);
+    card.classList.toggle('seen', willBeSeen);
+    toggle.setAttribute('aria-pressed', String(willBeSeen));
+    toggle.setAttribute('aria-label', `${willBeSeen ? 'Quitar' : 'Marcar'} ${animal.name} como visto`);
+    celebrate(card, willBeSeen, animal.name);
+  });
+  return card;
+}
+function refreshBonusCard() {
+  const spot = state.activeSpot;
+  const animal = bonusAnimalFor(spot);
+  if (!animal) return;
+  const card = els.grid.querySelector('.bonus-card');
+  if (!card) return;
+  const wasUnlocked = card.classList.contains('unlocked');
+  const count = marineSeenCount();
+  const unlocked = seenSet().has(bonusId(spot)) || count >= BONUS_UNLOCK_AT;
+  const hint = card.querySelector('.bonus-card__back small');
+  if (hint) {
+    const remaining = Math.max(0, BONUS_UNLOCK_AT - count);
+    hint.textContent = remaining
+      ? `Marca ${remaining} ${remaining === 1 ? 'especie más' : 'especies más'} para revelarlo`
+      : animal.hint;
+  }
+  if (unlocked === wasUnlocked) return;
+  card.classList.toggle('unlocked', unlocked);
+  if (!unlocked) return;
+  // Primera revelación: flip + aviso.
+  card.classList.add('revealing');
+  navigator.vibrate?.([25, 60, 40]);
+  setTimeout(() => card.classList.remove('revealing'), 1500);
+  const toast = document.createElement('div');
+  toast.className = 'capture-toast bonus-toast show';
+  toast.innerHTML = `<span>${animal.emoji}</span><div><small>BONUS DESBLOQUEADO</small><b>${animal.name}</b></div>`;
+  document.body.append(toast);
+  setTimeout(() => toast.classList.remove('show'), 2600);
+  setTimeout(() => toast.remove(), 3000);
+}
 function createAddSpeciesCard(index) {
   const card = document.createElement('article');
   card.className = 'species-card add-species-card';
@@ -632,7 +828,8 @@ function createAddSpeciesCard(index) {
 function render() {
   if (!state.activeSpot) return;
   const items = filteredSpecies();
-  els.grid.replaceChildren(...items.map(createCard), createAddSpeciesCard(items.length));
+  const extras = [createBonusCard(items.length), createAddSpeciesCard(items.length + 1)].filter(Boolean);
+  els.grid.replaceChildren(...items.map(createCard), ...extras);
   els.results.textContent = `${items.length} ${items.length === 1 ? 'resultado' : 'resultados'} + añadir`;
   els.title.textContent = state.category === 'Todas'
     ? (state.activeSpot ? `${state.activeSpot.name}` : t('catalog.all'))
