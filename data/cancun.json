@@ -341,6 +341,17 @@
     "sourceUrl": "https://www.inaturalist.org/taxa/623850"
   },
   {
+    "id": "pez-chucho",
+    "commonNameEs": "Pez chucho (raya chucho)",
+    "scientificName": "Rhinoptera bonasus",
+    "category": "Rayas y tiburones",
+    "habitat": "Aguas someras y bahías; nada en cardumen sobre fondos arenosos",
+    "image": "images/cancun/pez-chucho.jpg",
+    "imageUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/520079878/medium.jpg",
+    "attribution": "(c) Virginia Sea Grant, some rights reserved (CC BY-ND)",
+    "sourceUrl": "https://www.inaturalist.org/taxa/82385"
+  },
+  {
     "id": "tortuga-verde",
     "commonNameEs": "Tortuga verde",
     "scientificName": "Chelonia mydas",
