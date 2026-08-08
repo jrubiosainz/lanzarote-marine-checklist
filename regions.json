@@ -22,7 +22,7 @@
     "name": "Caribe mexicano · Arrecife Mesoamericano",
     "bounds": [[18.0, -88.6], [22.1, -85.7]],
     "catalog": "data/cancun.json",
-    "speciesCount": 37,
+    "speciesCount": 38,
     "scope": "regional-probable",
     "sourceUrl": "https://www.marinespecies.org/"
   },

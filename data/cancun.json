@@ -385,6 +385,17 @@
     "sourceUrl": "https://www.inaturalist.org/taxa/49440"
   },
   {
+    "id": "liebre-mar-moteada",
+    "commonNameEs": "Liebre de mar moteada",
+    "scientificName": "Aplysia dactylomela",
+    "category": "Moluscos",
+    "habitat": "Praderas marinas y fondos rocosos someros; pasta sobre algas",
+    "image": "images/cancun/liebre-mar-moteada.jpg",
+    "imageUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/60594657/medium.jpg",
+    "attribution": "(c) Craig Hoover, some rights reserved (CC BY-NC), uploaded by Craig Hoover",
+    "sourceUrl": "https://www.inaturalist.org/taxa/50543"
+  },
+  {
     "id": "langosta-caribe",
     "commonNameEs": "Langosta del Caribe",
     "scientificName": "Panulirus argus",
