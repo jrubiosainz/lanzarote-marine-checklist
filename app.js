@@ -830,7 +830,7 @@ function render() {
   const items = filteredSpecies();
   const extras = [createBonusCard(items.length), createAddSpeciesCard(items.length + 1)].filter(Boolean);
   els.grid.replaceChildren(...items.map(createCard), ...extras);
-  els.results.textContent = `${items.length} ${items.length === 1 ? 'resultado' : 'resultados'} + añadir`;
+  els.results.textContent = `${items.length} ${items.length === 1 ? t('catalog.results.one') : t('catalog.results.many')} ${t('catalog.add')}`;
   els.title.textContent = state.category === 'Todas'
     ? (state.activeSpot ? `${state.activeSpot.name}` : t('catalog.all'))
     : categoryLabel(state.category);
@@ -1039,9 +1039,9 @@ function showGlobalAquarium({ moveMap = false } = {}) {
   state.species = [];
   state.category = 'Todas';
   localStorage.removeItem(ACTIVE_SPOT_KEY);
-  els.spotName.textContent = 'todo el mundo';
-  els.spotEyebrow.textContent = 'TU COLECCIÓN · TODOS LOS OCÉANOS';
-  els.spotDescription.textContent = 'Tu acuario reúne todas las especies que has encontrado. Elige un spot para explorar su fauna.';
+  els.spotName.textContent = t('hero.default');
+  els.spotEyebrow.textContent = t('hero.eyebrow');
+  els.spotDescription.textContent = t('hero.intro');
   els.catalogArea.hidden = true;
   els.reset.hidden = true;
   els.companion.hidden = false;
@@ -1154,6 +1154,11 @@ mountSwitcher(document.querySelector('#langSwitcher'));
 applyStatic();
 document.addEventListener('langchange', () => {
   applyStatic();
+  if (!state.activeSpot) {
+    els.spotName.textContent = t('hero.default');
+    els.spotEyebrow.textContent = t('hero.eyebrow');
+    els.spotDescription.textContent = t('hero.intro');
+  }
   renderFilters();
   renderSpots?.();
   updateProgress();

@@ -1,4 +1,4 @@
-const CACHE = 'snorkel-checklist-v11';
+const CACHE = 'snorkel-checklist-v12';
 const CORE = ['./','index.html','styles.css','app.js','i18n.js','spots.json','regions.json','data/lanzarote.json','data/castro-urdiales.json','data/cancun.json','data/holbox.json','data/adriatic.json','data/gulf-aqaba.json','icon.svg','manifest.webmanifest','vendor/leaflet/leaflet.css','vendor/leaflet/leaflet.js','vendor/leaflet/images/marker-icon.png','vendor/leaflet/images/marker-icon-2x.png','vendor/leaflet/images/marker-shadow.png'];
 
 self.addEventListener('install', event => event.waitUntil(
